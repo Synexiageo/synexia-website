@@ -33,7 +33,10 @@ const KEYWORDS = {
 
 function parseFields(fieldData) {
   const out = {};
-  const get = (f) => (Array.isArray(f.values) && f.values.length ? String(f.values[0]).trim() : "");
+  // რამდენიმე არჩევანიანი კითხვა („Select up to 6") ყველა პასუხს values-ში აგზავნის
+  const get = (f) => (Array.isArray(f.values)
+    ? f.values.map((v) => String(v).trim()).filter(Boolean).join(", ")
+    : "");
 
   for (const f of fieldData || []) {
     const key = String(f.name || "").toLowerCase();
