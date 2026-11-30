@@ -73,10 +73,17 @@ exports.handler = async () => {
     // ითვლის, 90 დღეზე ძველ ლიდს კი საერთოდ აღარ იცნობს („Invalid Lead ID") და
     // ასეთი ერთი მოვლენა მთელ პაკეტს აგდებს.
     const ids = [...new Set(rows.map(x => x.lead_id))];
-    const born = new Map((await (await sb(`leads?select=id,created_at&id=in.(${ids.map(encodeURIComponent).join(",")})`,
-                                          { headers: { Prefer: "" } })).json())
-                           .map(l => [l.id, new Date(l.created_at).getTime() / 1000]));
+    const leadRows = await (await sb(`leads?select=id,created_at,source&id=in.(${ids.map(encodeURIComponent).join(",")})`,
+                                     { headers: { Prefer: "" } })).json();
+    const born = new Map(leadRows.map(l => [l.id, new Date(l.created_at).getTime() / 1000]));
     const now = Date.now() / 1000;
+
+    // სხვა პორტფოლიოს გვერდის ლიდი (source დაყენებულია, მაგ. hq_home_users) ჩვენს
+    // dataset-ს არ ეკუთვნის — მეტა მას „Invalid Lead ID"-ით დაგვიბრუნებს
+    const foreign = new Set(leadRows.filter(l => l.source).map(l => l.id));
+    const theirs = rows.filter(x => foreign.has(x.lead_id));
+    if (theirs.length) { await mark(theirs.map(x => x.id), { error: "სხვა გვერდის ლიდია" }); skipped += theirs.length; }
+    rows = rows.filter(x => !foreign.has(x.lead_id));
     const late = rows.filter(x => x.event_name !== "Lead" && born.has(x.lead_id)
                                   && new Date(x.event_time).getTime() / 1000 - born.get(x.lead_id) > LEAD_WINDOW);
     if (late.length) { await mark(late.map(x => x.id), { error: "ლიდი 28 დღეზე ძველია" }); skipped += late.length; }

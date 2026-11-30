@@ -24,11 +24,11 @@ const STD = new Set(["full_name", "first_name", "last_name", "phone_number", "em
 const ORDER = ["sphere", "job", "employment", "city", "phone_model"];
 
 const KEYWORDS = {
-  sphere:      ["სფერო", "sfero"],
-  job:         ["დეტალურად", "სამუშაო", "samushao"],
-  employment:  ["კომპანია", "დასაქმებულ", "თვითდასაქმებულ"],
+  sphere:      ["სფერო", "sfero", "industry"],
+  job:         ["დეტალურად", "სამუშაო", "samushao", "job_title"],
+  employment:  ["კომპანია", "დასაქმებულ", "თვითდასაქმებულ", "employ"],
   city:        ["ქალაქ", "qalaq", "city"],
-  phone_model: ["მობილურ", "ბრენდი", "მოდელი", "brand", "model"],
+  phone_model: ["მობილურ", "ბრენდი", "მოდელი", "brand", "model", "device"],
 };
 
 function parseFields(fieldData) {
@@ -78,13 +78,13 @@ function normPhone(raw) {
   return "+995" + d.slice(-9);
 }
 
-function buildNote(f) {
+function buildNote(f, origin) {
   return [
     `სფერო: ${f.sphere || ""}`,
     `სამუშაო: ${f.job || ""}`,
     `დასაქ: ${f.employment || ""}`,
     `მობ: ${f.phone_model || ""}`,
-    "წყარო: Facebook Ads",
+    origin ? `წყარო: Facebook Ads (${origin})` : "წყარო: Facebook Ads",
   ].join(" | ");
 }
 
@@ -125,14 +125,23 @@ async function logFailure(leadgenId, formId, stage, message, raw) {
 async function handleLead(value) {
   const leadgenId = value.leadgen_id;
   const formId = value.form_id ? String(value.form_id) : null;
+  const pageId = value.page_id ? String(value.page_id) : PAGE_ID;
+  const other = pageId !== PAGE_ID ? otherPage(pageId) : null;
   let raw = null;
 
   try {
-    const url = `${GRAPH}/${encodeURIComponent(leadgenId)}` +
-      `?fields=id,created_time,ad_id,form_id,field_data` +
-      `&access_token=${encodeURIComponent(await pageToken())}`;
-    const res = await fetch(url);
-    raw = await res.json();
+    const fetchLead = async (t) => {
+      const res = await fetch(`${GRAPH}/${encodeURIComponent(leadgenId)}` +
+        `?fields=id,created_time,ad_id,form_id,field_data&access_token=${encodeURIComponent(t)}`);
+      return { res, body: await res.json() };
+    };
+    let { res, body } = await fetchLead(await tokenFor(pageId));
+    // ტოკენი შეიძლება ხელახლა შეერთებისას შეიცვალა — ქეში ვყრით და ერთხელ ვცდით თავიდან
+    if (body.error && body.error.code === 190) {
+      forgetTokens();
+      ({ res, body } = await fetchLead(await tokenFor(pageId)));
+    }
+    raw = body;
     if (!res.ok || raw.error) {
       throw new Error(raw.error ? `${raw.error.code} ${raw.error.message}` : `HTTP ${res.status}`);
     }
@@ -164,11 +173,13 @@ async function handleLead(value) {
       phone,
       ref_code: "Facebook Lead",
       reg_date: raw.created_time || new Date().toISOString(),
-      note: buildNote(f),
+      note: buildNote(f, other && other.name),
       city: f.city || null,
       phone_model: f.phone_model || null,
       form_id: raw.form_id ? String(raw.form_id) : formId,
     };
+    // სხვა პორტფოლიოს გვერდის ლიდი — ცალკე წყაროთი, რომ ჩვენს კამპანიებში არ აირიოს
+    if (other) lead.source = other.source;
 
     // Make-ის იდენტური ქცევა: დუბლიკატი ჩუმად გამოტოვდეს
     await sb("leads?on_conflict=phone", lead, "return=minimal,resolution=ignore-duplicates");
@@ -311,6 +322,138 @@ async function pageToken() {
   return process.env.FB_PAGE_TOKEN || "";
 }
 
+// ─── სხვა პორტფოლიოს გვერდები ─────────────────────────────────────────────
+// Synexia-ს ტოკენი სხვა ბიზნესის გვერდს ვერ წვდება. ასეთ გვერდს თავისი
+// უვადო ტოკენი აქვს `fb_config`-ში (`page_token:<id>`), რომელიც ერთხელ
+// ჩაიწერება „შეერთების" ბმულით (action=connect, ქვემოთ). Synexia-ს გზას
+// ეს არ ეხება — ლიდი, რომელსაც page_id არ აქვს ან Synexia-საა, ძველებურად მიდის.
+
+const OTHER_PAGES = {
+  // MicroAGI HQ — Microagi-ს პორტფოლიო, ფორმა „Home Users 30 Nov"
+  "1417378468131771": { name: "Shift Georgia", source: "hq_home_users" },
+};
+const otherPage = (id) => OTHER_PAGES[id] || { name: `page ${id}`, source: `fb_page_${id}` };
+
+const OTHER_TOKEN_CACHE = new Map();
+
+function forgetTokens() {
+  PAGE_TOKEN_CACHE = null;
+  OTHER_TOKEN_CACHE.clear();
+}
+
+async function tokenFor(pageId) {
+  if (!pageId || pageId === PAGE_ID) return pageToken();
+  if (OTHER_TOKEN_CACHE.has(pageId)) return OTHER_TOKEN_CACHE.get(pageId);
+  const t = await cfgGet(`page_token:${pageId}`);
+  if (!t) throw new Error(`გვერდი ${pageId} შეერთებული არ არის (action=connect)`);
+  OTHER_TOKEN_CACHE.set(pageId, t);
+  return t;
+}
+
+// ─── შეერთება: ფეისბუქის შესვლის ფანჯარა → უვადო გვერდის ტოკენები ─────────
+// Explorer-ს აღარ ვიყენებთ (ის მოქმედ ტოკენს კლავს). ადამიანი ხსნის
+// `?admin=…&action=connect`-ს, ფეისბუქში ირჩევს გვერდებს, და ფეისბუქი აქვე
+// აბრუნებს `?code=…`-ით. ის, რასაც ფეისბუქში მონიშნავს, ერთიანად ახლდება —
+// Synexia-ც, თუ მონიშნულია, ამიტომ მისი ტოკენიც იქვე თავიდან იწერება.
+
+const SELF_URL = process.env.FB_SELF_URL ||
+  "https://rad-bublanina-6786ba.netlify.app/.netlify/functions/fb-leads";
+const CONNECT_SCOPES = [
+  "pages_show_list", "pages_read_engagement", "pages_manage_metadata",
+  "pages_manage_ads", "leads_retrieval", "business_management",
+].join(",");
+
+function connectState() {
+  const ts = String(Date.now());
+  const sig = crypto.createHmac("sha256", process.env.FB_APP_SECRET || "").update("connect:" + ts).digest("hex").slice(0, 32);
+  return `${ts}.${sig}`;
+}
+function validState(s) {
+  const [ts, sig] = String(s || "").split(".");
+  if (!ts || !sig || Date.now() - Number(ts) > 30 * 60 * 1000) return false;
+  const good = crypto.createHmac("sha256", process.env.FB_APP_SECRET || "").update("connect:" + ts).digest("hex").slice(0, 32);
+  return sig.length === good.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good));
+}
+
+function connectUrl() {
+  const u = new URL(`https://www.facebook.com/${GRAPH_V}/dialog/oauth`);
+  u.searchParams.set("client_id", APP_ID);
+  u.searchParams.set("redirect_uri", SELF_URL);
+  u.searchParams.set("scope", CONNECT_SCOPES);
+  u.searchParams.set("state", connectState());
+  u.searchParams.set("auth_type", "rerequest");
+  return u.toString();
+}
+
+async function connectCallback(code) {
+  const out = { pages: [] };
+  const secret = process.env.FB_APP_SECRET || "";
+  const short = await fbJson(`${GRAPH}/oauth/access_token?client_id=${APP_ID}` +
+    `&redirect_uri=${encodeURIComponent(SELF_URL)}&client_secret=${encodeURIComponent(secret)}` +
+    `&code=${encodeURIComponent(code)}`);
+  if (!short.access_token) return { error: short.error || short };
+  const long = await fbJson(`${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${APP_ID}` +
+    `&client_secret=${encodeURIComponent(secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`);
+  const user = long.access_token || short.access_token;
+
+  // რომელი გვერდები მონიშნა — debug_token-ის granular_scopes ზუსტად ამას გვეუბნება
+  const dbg = await fbJson(`${GRAPH}/debug_token?input_token=${encodeURIComponent(user)}` +
+    `&access_token=${encodeURIComponent(APP_ID + "|" + secret)}`);
+  const d = dbg.data || {};
+  out.user = d.user_id || null;
+  out.scopes = d.scopes || [];
+  const ids = new Set();
+  for (const g of d.granular_scopes || []) for (const t of g.target_ids || []) ids.add(String(t));
+  for (const id of Object.keys(OTHER_PAGES)) ids.add(id);
+  ids.add(PAGE_ID);
+
+  for (const id of ids) {
+    const p = await fbJson(`${GRAPH}/${id}?fields=id,name,access_token&${tok(user)}`);
+    const row = { id, name: p.name || (OTHER_PAGES[id] && OTHER_PAGES[id].name) || null };
+    if (!p.access_token) { row.ok = false; row.error = p.error ? p.error.message : "ტოკენი არ მოვიდა"; out.pages.push(row); continue; }
+    const me = await fbJson(`${GRAPH}/me?fields=id&${tok(p.access_token)}`);
+    if (String(me.id) !== id) { row.ok = false; row.error = "ტოკენი სხვა გვერდისაა"; out.pages.push(row); continue; }
+
+    if (id === PAGE_ID) {
+      // Synexia: ახალს ვწერთ მხოლოდ მაშინ, თუ მართლა მუშაობს — ძველი რომ ამ შესვლამ მოკლა, ესეც შეცვლის
+      await cfgSet("page_token", p.access_token);
+      await cfgSet("page_token_note", "შეერთების ბმულიდან " + new Date().toISOString().slice(0, 10));
+      row.ok = true; row.role = "Synexia (ძველი გზა)";
+    } else {
+      await cfgSet(`page_token:${id}`, p.access_token);
+      const sub = await fetch(`${GRAPH}/${id}/subscribed_apps?subscribed_fields=leadgen&${tok(p.access_token)}`, { method: "POST" })
+        .then((r) => r.json()).catch((e) => ({ error: { message: e.message } }));
+      row.ok = !!sub.success;
+      row.subscribed = sub.success ? "leadgen ✓" : (sub.error ? sub.error.message : JSON.stringify(sub));
+      row.source = otherPage(id).source;
+      row.known = !!OTHER_PAGES[id];
+    }
+    out.pages.push(row);
+  }
+  forgetTokens();
+  return out;
+}
+
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function connectPage(res) {
+  const rows = (res.pages || []).map((p) =>
+    `<tr><td>${esc(p.name)}</td><td>${esc(p.id)}</td><td>${p.ok ? "✅" : "❌"}</td>` +
+    `<td>${esc(p.role || p.subscribed || "")}${p.error ? " — " + esc(p.error) : ""}${p.source ? "<br>source: " + esc(p.source) : ""}</td></tr>`).join("");
+  const body = res.error
+    ? `<p>❌ ${esc(JSON.stringify(res.error))}</p>`
+    : `<table border="1" cellpadding="6" style="border-collapse:collapse">` +
+      `<tr><th>გვერდი</th><th>ID</th><th></th><th>შედეგი</th></tr>${rows}</table>` +
+      `<p>უფლებები: ${esc((res.scopes || []).join(", "))}</p>`;
+  return {
+    statusCode: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8" },
+    body: `<!doctype html><meta charset="utf-8"><title>Synexia — გვერდების შეერთება</title>` +
+      `<body style="font-family:system-ui;padding:24px"><h2>გვერდების შეერთება</h2>${body}` +
+      `<p>ეს გვერდი შეგიძლია დახურო.</p></body>`,
+  };
+}
+
 async function fbGet(path, params) {
   const u = new URL(`${GRAPH}/${path}`);
   for (const [k, v] of Object.entries(params || {})) u.searchParams.set(k, v);
@@ -431,6 +574,28 @@ async function adminAction(q) {
       : await fbGet(`${PAGE_ID}/leadgen_forms`, { fields: f, limit: "25" });
   }
 
+  // სხვა პორტფოლიოს გვერდი: ტოკენი, გამოწერა, ფორმები კითხვებით
+  if (q.page && q.page !== PAGE_ID) {
+    const pid = String(q.page);
+    let t = null;
+    try { t = await tokenFor(pid); } catch (e) { out.other = { page: pid, error: e.message }; }
+    if (t) {
+      const g = (p) => fbJson(`${GRAPH}/${p}${p.includes("?") ? "&" : "?"}${tok(t)}`);
+      out.other = {
+        page: pid,
+        meta: otherPage(pid),
+        me: await g("me?fields=id,name"),
+        subscribed_apps: await g(`${pid}/subscribed_apps?fields=id,name,subscribed_fields`),
+        forms: await g(`${pid}/leadgen_forms?fields=id,name,status,leads_count,created_time,` +
+          `questions{key,label,type,options}&limit=25`),
+      };
+      if (q.action === "subscribe") {
+        out.other.subscribe = await fetch(`${GRAPH}/${pid}/subscribed_apps?subscribed_fields=leadgen&${tok(t)}`,
+          { method: "POST" }).then((r) => r.json());
+      }
+    }
+  }
+
   try {
     const key = process.env.SUPABASE_SERVICE_KEY;
     const r = await fetch(`${SB_URL}/rest/v1/fb_leads_raw?select=leadgen_id`, {
@@ -453,9 +618,17 @@ exports.handler = async (event) => {
     if (q["hub.mode"] === "subscribe" && q["hub.verify_token"] === process.env.FB_VERIFY_TOKEN) {
       return { statusCode: 200, headers: { "Content-Type": "text/plain" }, body: q["hub.challenge"] || "" };
     }
+    // ფეისბუქის შესვლის ფანჯრიდან დაბრუნება
+    if (q.code && q.state) {
+      if (!validState(q.state)) return { statusCode: 403, body: "ბმული ვადაგასულია — თავიდან გახსენი action=connect" };
+      return connectPage(await connectCallback(q.code));
+    }
+    if (q.error && q.state) return connectPage({ error: { message: q.error_description || q.error } });
+
     const vt = process.env.FB_VERIFY_TOKEN || "";
     if (q.admin && vt && q.admin.length === vt.length &&
         crypto.timingSafeEqual(Buffer.from(q.admin), Buffer.from(vt))) {
+      if (q.action === "connect") return { statusCode: 302, headers: { Location: connectUrl() }, body: "" };
       return {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
@@ -487,7 +660,9 @@ exports.handler = async (event) => {
   const jobs = [];
   for (const entry of payload.entry || []) {
     for (const ch of entry.changes || []) {
-      if (ch.field === "leadgen" && ch.value && ch.value.leadgen_id) jobs.push(handleLead(ch.value));
+      if (ch.field === "leadgen" && ch.value && ch.value.leadgen_id) {
+        jobs.push(handleLead({ page_id: entry.id, ...ch.value }));
+      }
     }
   }
 
