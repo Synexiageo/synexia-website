@@ -34,8 +34,13 @@ const KEYWORDS = {
 function parseFields(fieldData) {
   const out = {};
   // რამდენიმე არჩევანიანი კითხვა („Select up to 6") ყველა პასუხს values-ში აგზავნის
+  // არჩევანის პასუხი გასაღებად მოდის („_ჭურჭლის_რეცხვა_…") — ჰარებს ვაბრუნებთ
+  const clean = (v) => {
+    const s = String(v).trim();
+    return !/\s/.test(s) && s.includes("_") ? s.replace(/_+/g, " ").trim() : s;
+  };
   const get = (f) => (Array.isArray(f.values)
-    ? f.values.map((v) => String(v).trim()).filter(Boolean).join(", ")
+    ? f.values.map(clean).filter(Boolean).join(", ")
     : "");
 
   for (const f of fieldData || []) {
@@ -185,16 +190,19 @@ async function handleLead(value) {
     if (other) lead.source = other.source;
 
     // Make-ის იდენტური ქცევა: დუბლიკატი ჩუმად გამოტოვდეს
-    await sb("leads?on_conflict=phone", lead, "return=minimal,resolution=ignore-duplicates");
+    // ჩასმული სტრიქონი ბრუნდება, გამოტოვებული (ნაცნობი ნომერი) — არა
+    const ins = await sb("leads?on_conflict=phone&select=id", lead,
+      "return=representation,resolution=ignore-duplicates");
+    const landed = ((await ins.json().catch(() => [])) || []).length > 0;
     await sb("fb_leads_raw", {
       leadgen_id: String(leadgenId),
       form_id: lead.form_id,
       raw,
-      status: "inserted",
-      error: null,
+      status: landed ? "inserted" : "duplicate",
+      error: landed ? null : "ნომერი CRM-ში უკვე არის",
     }, "return=minimal,resolution=merge-duplicates");
 
-    return { leadgenId, ok: true };
+    return { leadgenId, ok: true, duplicate: !landed };
   } catch (e) {
     await logFailure(leadgenId, formId, "insert", e.message, raw);
     return { leadgenId, ok: false, stage: "insert", error: e.message };
