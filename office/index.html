@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>როგორ მოგვაგნოთ — Synexia-ს ოფისი</title>
+<meta name="description" content="Synexia-ს ოფისი: წერეთლის გამზირი 116, დიდუბე პლაზა, „რადიუსი", მე-4 სართული. გზა და სამუშაო საათები.">
+<link rel="canonical" href="https://synexia.ge/office">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08080B">
+<meta property="og:title" content="როგორ მოგვაგნოთ — Synexia-ს ოფისი">
+<meta property="og:description" content="წერეთლის გამზირი 116, დიდუბე პლაზა, „რადიუსი", მე-4 სართული">
+<meta property="og:image" content="https://synexia.ge/assets/og.jpg">
+<link rel="icon" href="/assets/img-94564b98.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- ოფისის გვერდი: SMS-ში გრძელი ტექსტის ნაცვლად ეს ლინკი იგზავნება (synexia.ge/office).
+     მისამართი, გზა ან საათები თუ შეიცვლება — აქ შეცვალე (საათები ქვემოთ HOURS-შიც). -->
+<style>
+:root {
+  --bg:#08080B; --bg-soft:#0E0E14; --surface:#12121A; --surface-2:#181822;
+  --line:rgba(255,255,255,.09); --line-soft:rgba(255,255,255,.055);
+  --text:#F4F4F6; --text-mid:#A8A8B8; --text-dim:#6E6E82;
+  --blue:#3B82F6; --cyan:#22D3EE; --money:#34D399; --radius:18px; --max:760px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans Georgian',system-ui,sans-serif; background:var(--bg); color:var(--text);
+  line-height:1.65; -webkit-font-smoothing:antialiased; }
+a { color:var(--cyan); text-decoration:none; }
+.inner { max-width:var(--max); margin:0 auto; padding:0 20px; }
+
+header { border-bottom:1px solid var(--line-soft); padding:16px 0; }
+header .inner { display:flex; align-items:center; gap:16px; }
+header img { height:32px; width:auto; }
+header a.back { margin-left:auto; font-size:14px; color:var(--text-mid); }
+
+.hero { padding:36px 0 18px; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:12px; }
+.eyebrow::before { content:""; width:22px; height:1px; background:var(--cyan); opacity:.6; }
+h1 { font-size:clamp(28px,6vw,40px); font-weight:800; line-height:1.15; letter-spacing:-.02em; }
+
+.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:16px 0; }
+.addr b { display:block; font-size:19px; font-weight:800; }
+.addr span { color:var(--text-mid); font-size:15px; }
+.now { display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:4px 11px; border-radius:999px;
+  font-size:13px; font-weight:700; background:rgba(255,255,255,.06); color:var(--text-mid); }
+.now::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--text-dim); }
+.now.open { background:rgba(52,211,153,.12); color:var(--money); }
+.now.open::before { background:var(--money); box-shadow:0 0 0 4px rgba(52,211,153,.18); }
+.now.closed { background:rgba(239,68,68,.12); color:#F87171; }
+.now.closed::before { background:#F87171; }
+
+.btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:48px; padding:0 20px;
+  border-radius:12px; font-size:15px; font-weight:700; flex:1 1 200px; }
+.btn-primary { background:linear-gradient(135deg,var(--blue),var(--cyan)); color:#04121A; }
+.btn-ghost { border:1.5px solid var(--line); color:var(--text); background:var(--surface-2); }
+
+.map { margin:16px 0; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); aspect-ratio:16/10; background:var(--surface); }
+.map iframe { width:100%; height:100%; border:0; filter:invert(.9) hue-rotate(180deg) saturate(.7); }
+
+h2 { font-size:21px; font-weight:800; margin:30px 0 12px; }
+ol.steps { list-style:none; counter-reset:s; }
+ol.steps li { counter-increment:s; position:relative; padding:0 0 18px 50px; color:var(--text-mid); font-size:15.5px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; font-weight:800; font-size:15px; color:var(--cyan);
+  background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.25); }
+ol.steps li:not(:last-child)::after { content:""; position:absolute; left:17px; top:36px; bottom:4px; width:1px; background:var(--line); }
+ol.steps b { color:var(--text); font-weight:700; }
+
+table { width:100%; border-collapse:collapse; font-size:15.5px; }
+td { padding:11px 4px; border-bottom:1px solid var(--line-soft); }
+td:last-child { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+tr.off td:last-child { color:#F87171; }
+tr.today td { color:var(--cyan); }
+.note { color:var(--text-dim); font-size:13.5px; margin-top:10px; }
+
+footer { border-top:1px solid var(--line-soft); padding:28px 0 40px; margin-top:36px; }
+footer .inner { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+footer img { height:30px; width:auto; }
+footer a { color:var(--text-mid); font-size:14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a href="/"><img src="/assets/logo.webp" alt="Synexia" width="250" height="124"></a>
+    <a class="back" href="/">← მთავარი</a>
+  </div>
+</header>
+
+<main class="inner">
+  <section class="hero">
+    <div class="eyebrow">ოფისი</div>
+    <h1>როგორ მოგვაგნოთ</h1>
+  </section>
+
+  <div class="card addr">
+    <b>დიდუბე პლაზა · ოფისი „რადიუსი"</b>
+    <span>წერეთლის გამზირი №116, მე-4 სართული, თბილისი</span>
+    <div><span class="now" id="now">სამუშაო საათები ქვემოთაა</span></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://maps.app.goo.gl/J2timb1SNq58R9oe8" target="_blank" rel="noopener">📍 რუკაზე გახსნა</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/share/g/17Jq3sSpNF/" target="_blank" rel="noopener">Facebook ჯგუფი</a>
+    </div>
+  </div>
+
+  <div class="map">
+    <iframe title="Synexia-ს ოფისი რუკაზე" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Didube+Plaza,+116+Akaki+Tsereteli+Ave,+Tbilisi&z=17&output=embed"></iframe>
+  </div>
+
+  <h2>გზა ოფისამდე</h2>
+  <ol class="steps">
+    <li>წერეთლის გამზირ №116-ზე, <b>„ახალ ნათებასა" და „რიკო კრედიტს" შორის</b>, შედით პარკინგზე.</li>
+    <li>პარკინგიდან დაინახავთ <b>„დიდუბე პლაზას"</b> ბიზნეს-ცენტრის შენობას.</li>
+    <li>შენობის <b>მარჯვენა კუთხეში</b>, კიბეების თავზე, აბრაა <b>„რადიუსი"</b> — შედით ამ შესასვლელით.</li>
+    <li>შესასვლელშივე მარჯვნივ ლიფტია — ადით <b>მე-4 სართულზე</b>.</li>
+    <li>პირდაპირ, მარცხნივ, „რადიუსის" შესასვლელია. შიგნით, <b>„მეამას" აპარატის გვერდით</b> ჩვენი ოთახია, შესასვლელიდან მარცხნივ, დიდ სივრცეში კი <b>ჩვენი წარმომადგენლები</b> დაგხვდებიან და დაგეხმარებიან.</li>
+  </ol>
+
+  <h2>სამუშაო საათები</h2>
+  <div class="card">
+    <table id="hours">
+      <tr data-d="1"><td>ორშაბათი</td><td>11:00 – 19:00</td></tr>
+      <tr data-d="2" class="off"><td>სამშაბათი</td><td>დასვენება</td></tr>
+      <tr data-d="3"><td>ოთხშაბათი</td><td>11:00 – 19:00</td></tr>
+      <tr data-d="4"><td>ხუთშაბათი</td><td>11:00 – 19:00</td></tr>
+      <tr data-d="5"><td>პარასკევი</td><td>11:00 – 19:00</td></tr>
+      <tr data-d="6"><td>შაბათი</td><td>12:00 – 19:00</td></tr>
+      <tr data-d="0"><td>კვირა</td><td>12:00 – 19:00</td></tr>
+    </table>
+    <p class="note">შესვენება ყოველდღე 15:00 – 16:00.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <a href="/"><img src="/assets/logo.webp" alt="Synexia" width="250" height="124" loading="lazy"></a>
+    <a href="/">synexia.ge</a>
+  </div>
+</footer>
+
+<script>
+// „ახლა ღიაა / დახურულია" — თბილისის დროით (UTC+4), რა საათიც არ უნდა ჰქონდეს ტელეფონს
+const HOURS = { 0: [12, 19], 1: [11, 19], 2: null, 3: [11, 19], 4: [11, 19], 5: [11, 19], 6: [12, 19] };
+(function () {
+  const t = new Date(Date.now() + 4 * 3600e3);
+  const d = t.getUTCDay(), h = t.getUTCHours() + t.getUTCMinutes() / 60;
+  document.querySelector(`#hours tr[data-d="${d}"]`)?.classList.add("today");
+  const el = document.getElementById("now"), w = HOURS[d];
+  if (!w) { el.textContent = "დღეს დასვენებაა"; el.className = "now closed"; return; }
+  if (h >= 15 && h < 16) { el.textContent = "ახლა შესვენებაა — 16:00-ზე ვაგრძელებთ"; el.className = "now closed"; return; }
+  if (h >= w[0] && h < w[1]) { el.textContent = `ახლა ღიაა — 19:00-მდე`; el.className = "now open"; return; }
+  el.textContent = h < w[0] ? `დღეს ვიხსნებით ${w[0]}:00-ზე` : "დღეს უკვე დაკეტილია";
+  el.className = "now closed";
+})();
+</script>
+</body>
+</html>
