@@ -1,0 +1,6 @@
+# synexia.ge — ყველა საძიებო სისტემას შეუძლია საიტის ნახვა
+User-agent: *
+Disallow: /tools/
+Disallow: /.netlify/
+
+Sitemap: https://synexia.ge/sitemap.xml
