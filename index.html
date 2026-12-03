@@ -482,6 +482,9 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
   .app-band p { max-width:none; }
   .store-btns { flex-direction:row; flex-wrap:wrap; justify-content:center; }
   .steps-img { order:-1; max-height:340px; }
+}
+/* მენიუ 8 ლინკს და ღილაკს ვიწრო ეკრანზე ვეღარ იტევს — უფრო ადრე იკეცება ბურგერში */
+@media (max-width:1180px) {
   .nav-links { display:none; }
   .nav-burger { display:block; }
   .nav-links.open {
@@ -544,6 +547,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       <a href="#how">როგორ მუშაობს</a>
       <a href="#app">აპლიკაცია</a>
       <a href="#faq">კითხვები</a>
+      <a href="/office">📍 ოფისი</a>
     </div>
     <button class="nav-burger" id="navBurger" aria-label="მენიუ" aria-expanded="false" aria-controls="navLinks">
       <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
