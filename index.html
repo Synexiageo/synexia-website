@@ -615,9 +615,9 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
               <input type="radio" name="m-model" id="m-ula" value="ulanzi" checked onchange="regPrice()">
               <span class="mcard-sale">−41%</span>
               <span class="mcard-tick" aria-hidden="true">✓</span>
-              <span class="mcard-img fit"><img src="assets/mount-ulanzi-shift.webp" alt="Ulanzi-ს სამაგრი ტელეფონის დამჭერით" width="1024" height="1024"></span>
+              <span class="mcard-img fit"><img src="assets/mount-ulanzi-shift.webp" alt="Shift თავსამაგრი ტელეფონის დამჭერით" width="1024" height="1024"></span>
               <span class="mcard-body">
-                <span class="mcard-n">Ulanzi</span>
+                <span class="mcard-n">Shift თავსამაგრი</span>
                 <span class="mcard-price"><b>29₾</b><s>49₾</s></span>
               </span>
             </label>
@@ -1360,7 +1360,7 @@ function attributionText() {
 // ფასი აქ ჩამოიწერება და შეკვეთასთან ერთად ინახება — ტარიფის შეცვლის
 // შემდეგ ძველ შეკვეთას ის ფასი უნდა შერჩეს, რომლითაც შეუკვეთეს.
 // სტანდარტული (15₾) მარაგში აღარ არის (2026-12-04) — როცა დაბრუნდება: standard: 15 და ბარათიდან soldout/disabled
-const MOUNTS = { ulanzi: 29 };   // ფასდაკლებით; ჩვეულებრივი ფასი 49
+const MOUNTS = { ulanzi: 29 };   // „Shift თავსამაგრი" (ბაზაში model = ulanzi); ფასდაკლებით, ჩვეულებრივი 49
 const REG_BTN = () => `დარეგისტრირდი და შეუკვეთე — ${MOUNTS[pickedMount()]}₾`;
 function pickedMount() {
   const el = document.querySelector('input[name="m-model"]:checked');
