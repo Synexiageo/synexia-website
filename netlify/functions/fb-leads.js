@@ -473,7 +473,91 @@ async function fbGet(path, params) {
   return res.json();
 }
 
+// ─── ძველი ლიდების იმპორტი (გვერდის შეერთებამდე შევსებული ფორმები) ─────────
+// ?admin=…&action=backfill&page=<page_id>[&before=ISO][&go=1][&max=60]
+// go-ს გარეშე მხოლოდ ითვლის (არაფერს წერს). go=1 — max ცალს შემოიტანს; რამდენჯერმე
+// გახსენი, სანამ remaining 0 არ გახდება. Meta ბოლო ~90 დღის ლიდებს აბრუნებს.
+// ავტომატური SMS ამ ლიდებზე არ იგზავნება: რიგი მაშინვე „გამოტოვებულად" ინიშნება
+// (ავტო-SMS 10 წუთის მერე და მხოლოდ 10:00–21:00 იგზავნება — დრო გვაქვს).
+async function sbGetJson(path) {
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+  if (!r.ok) throw new Error(`Supabase ${path.split("?")[0]} → ${r.status}`);
+  return r.json();
+}
+async function sbPatch(path, body) {
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
+    method: "PATCH",
+    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`Supabase PATCH ${path.split("?")[0]} → ${r.status}: ${(await r.text()).slice(0, 200)}`);
+}
+
+async function backfill(q) {
+  const page = String(q.page || "");
+  if (!page) return { error: "page=<page_id> საჭიროა" };
+  const before = q.before ? new Date(q.before) : null;
+  const max = Math.min(Number(q.max) || 60, 100);
+  const t = await tokenFor(page);
+
+  const forms = await fbJson(`${GRAPH}/${page}/leadgen_forms?fields=id,name&limit=100&${tok(t)}`);
+  if (forms.error) return { error: forms.error.message };
+  const all = [];
+  for (const f of forms.data || []) {
+    let url = `${GRAPH}/${f.id}/leads?fields=id,created_time&limit=500&${tok(t)}`;
+    for (let i = 0; url && i < 20; i++) {
+      const j = await fbJson(url);
+      if (j.error) return { error: `${f.name}: ${j.error.message}` };
+      for (const l of j.data || []) {
+        if (before && new Date(l.created_time) >= before) continue;
+        all.push({ id: String(l.id), form_id: String(f.id), form: f.name, created: l.created_time });
+      }
+      url = j.paging && j.paging.next;
+    }
+  }
+
+  // უკვე ნანახი (fb_leads_raw) — მეორედ არ ვიღებთ
+  const seen = new Set();
+  for (let i = 0; i < all.length; i += 150) {
+    const ids = all.slice(i, i + 150).map((x) => `"${x.id}"`).join(",");
+    for (const r of await sbGetJson(`fb_leads_raw?select=leadgen_id&leadgen_id=in.(${ids})`)) seen.add(String(r.leadgen_id));
+  }
+  const todo = all.filter((x) => !seen.has(x.id)).sort((a, b) => a.created.localeCompare(b.created));
+  const byForm = {};
+  for (const x of todo) byForm[x.form] = (byForm[x.form] || 0) + 1;
+  const out = {
+    page, before: before ? before.toISOString() : null,
+    on_meta: all.length, already_in_crm_pipeline: all.length - todo.length, to_import: todo.length,
+    by_form: byForm, oldest: todo[0] ? todo[0].created : null, newest: todo.length ? todo[todo.length - 1].created : null,
+  };
+  if (!q.go) return { ...out, note: "მხოლოდ დათვლა. შემოსატანად დაამატე &go=1" };
+
+  const batch = todo.slice(0, max);
+  const results = [];
+  for (let i = 0; i < batch.length; i += 6) {
+    results.push(...await Promise.all(batch.slice(i, i + 6).map((x) =>
+      handleLead({ leadgen_id: x.id, form_id: x.form_id, page_id: page }))));
+  }
+  const inserted = results.filter((r) => r.ok && !r.duplicate).map((r) => `"FB-${r.leadgenId}"`);
+  let sms_skipped = 0;
+  if (inserted.length) {
+    await sbPatch(`sms_queue?lead_id=in.(${inserted.join(",")})&sent_at=is.null&skipped=is.null`,
+      { skipped: "ძველი ლიდის იმპორტი — SMS არ იგზავნება" });
+    sms_skipped = inserted.length;
+  }
+  return {
+    ...out,
+    imported: inserted.length,
+    duplicate_phone: results.filter((r) => r.ok && r.duplicate).length,
+    failed: results.filter((r) => !r.ok).map((r) => ({ id: r.leadgenId, stage: r.stage, error: r.error })),
+    sms_skipped, remaining: todo.length - batch.length,
+  };
+}
+
 async function adminAction(q) {
+  if (q.action === "backfill") return backfill(q);
   const out = {
     env: {
       FB_VERIFY_TOKEN: !!process.env.FB_VERIFY_TOKEN,
