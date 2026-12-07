@@ -1305,14 +1305,6 @@ function phoneDigits(raw) {
   return d;
 }
 const SEND_FAIL = 'ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ თავიდან, ან მოგვწერეთ: info@synexia-geo.com';
-async function submitToHubSpot(firstname, phone, extra) {
-  try {
-    await fetch('https://rad-bublanina-6786ba.netlify.app/.netlify/functions/hubspot-lead', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstname, phone, ...extra })
-    });
-  } catch (e) {}
-}
 function setMsg(el, text, ok) {
   el.style.display = 'block';
   el.style.color = ok ? 'var(--money)' : 'var(--bad)';
@@ -1437,9 +1429,6 @@ async function submitReg() {
       // 409 = იგივე id უკვე დევს: პირველი მცდელობა ჩაიწერა, პასუხი კი გზაში დაიკარგა
       catch (e2) { saved = e2.status === 409; }
     }
-    // HubSpot სათადარიგო ასლია — ბაზა რომც ჩავარდეს, ნომერი იქ მაინც რჩება
-    submitToHubSpot(name, phone, { sphere: spheres.join(', '), city, phone_model: model });
-
     if (!saved) { setMsg(msg, SEND_FAIL, false); done(); return; }
     leadId = lead.id;
     REG_SAVED = { digits, id: leadId };
