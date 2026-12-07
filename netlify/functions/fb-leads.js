@@ -202,7 +202,17 @@ async function handleLead(value) {
       error: landed ? null : "ნომერი CRM-ში უკვე არის",
     }, "return=minimal,resolution=merge-duplicates");
 
-    return { leadgenId, ok: true, duplicate: !landed };
+    // ნაცნობი ნომერი ხელახლა შემოვიდა: დახურული ლიდი minute-ში ბრუნდება, სხვას შენიშვნა
+    // ემატება (73-ე SQL, fb_dup_reapply). ჩავარდნა ლიდს არ აკარგვინებს — ნედლი უკვე შენახულია.
+    let reapply = null;
+    if (!landed) {
+      try {
+        const rr = await sb("rpc/fb_dup_reapply", { p_leadgen_id: String(leadgenId) }, "return=representation");
+        reapply = await rr.json().catch(() => null);
+      } catch (e) { console.error("fb_dup_reapply:", e.message); }
+    }
+
+    return { leadgenId, ok: true, duplicate: !landed, reapply };
   } catch (e) {
     await logFailure(leadgenId, formId, "insert", e.message, raw);
     return { leadgenId, ok: false, stage: "insert", error: e.message };
