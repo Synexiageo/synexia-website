@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ჩაწერეთ თქვენი სამუშაო — Synexia</title>
-<meta name="description" content="სანამ თქვენი საქმიანობა Shift-ში დაემატება — 31 დეკემბრამდე ჩაწერეთ პარტნიორის აპლიკაციაში და მიიღეთ 10₾-მდე ყოველ მიღებულ საათზე.">
+<meta name="description" content="სანამ თქვენი საქმიანობა Shift-ში დაემატება — 31 დეკემბრამდე ჩაწერეთ პარტნიორის აპლიკაციაში: დიასახლისი 9₾-მდე, კომერციული საქმიანობა 10₾-მდე ყოველ მიღებულ საათზე.">
 <link rel="canonical" href="https://synexia.ge/minute">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#08080B">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- minute-ის გვერდი კომერციული საქმიანობისთვის (არა დიასახლისი): SMS-ში ეს ლინკი იგზავნება (synexia.ge/minute).
-     მფლობელი, 2026-12-10: „დიასახლისი — 9 ლარამდე, კომერციულ საქმეს თუ აკეთებენ — 10 ლარამდე".
+     მფლობელი, 2026-12-10: „დიასახლისი — 9 ლარამდე, კომერციულ საქმეს თუ აკეთებენ — 10 ლარამდე"; „ორივეგან იყოს" — აქ ორივე ტარიფი ჩანს.
      ვისთვისაა: ვისაც Shift-ი პროფესიის გამო არ იღებს (ძველი Unq. და ა.შ.), minute კი იღებს.
      /home-ის ასლია (იგივე ფორმა, leads → mount_orders); ლიდი program='minute'-ით იწერება.
      ტარიფი თუ შეიცვლება — აქ შეცვალე (.rates). ტელეფონების სია — MINUTE_PHONES. -->
@@ -66,6 +66,7 @@ h1 { font-size:clamp(27px,6vw,38px); font-weight:800; line-height:1.18; letter-s
 
 .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:16px 0; }
 .rates { display:grid; grid-template-columns:1fr; gap:12px; }
+.rates.two-rates { grid-template-columns:1fr 1fr; }
 .rate { background:var(--surface-2); border:1px solid var(--line-soft); border-radius:14px; padding:16px; }
 .rate b { display:block; font-size:34px; font-weight:800; color:var(--money); line-height:1.1; font-variant-numeric:tabular-nums; }
 .rate b small { font-size:15px; color:var(--text-mid); font-weight:600; }
@@ -124,7 +125,7 @@ footer img { height:30px; width:auto; }
 footer a { color:var(--text-mid); font-size:14px; }
 
 @media (max-width:520px) {
-  .rates, .two { grid-template-columns:1fr; }
+  .rates, .rates.two-rates, .two { grid-template-columns:1fr; }
   .mount img { width:84px; height:84px; }
 }
 </style>
@@ -151,9 +152,11 @@ footer a { color:var(--text-mid); font-size:14px; }
   </section>
 
   <div class="card">
-    <div class="rates">
-      <div class="rate"><b>10₾-მდე <small>/ საათი</small></b><span>ყოველ მიღებულ საათზე</span></div>
+    <div class="rates two-rates">
+      <div class="rate"><b>9₾-მდე <small>/ საათი</small></b><span>დიასახლისი</span></div>
+      <div class="rate"><b>10₾-მდე <small>/ საათი</small></b><span>კომერციული საქმიანობა</span></div>
     </div>
+    <p class="small">ანაზღაურება ყოველ მიღებულ საათზე.</p>
   </div>
 
   <h2>როგორ დავიწყოთ</h2>
