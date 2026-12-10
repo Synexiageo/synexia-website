@@ -140,7 +140,7 @@ footer a { color:var(--text-mid); font-size:14px; }
     <div class="eyebrow">შეთავაზება დიასახლისებს</div>
     <h1>ჩაწერეთ თქვენი საქმიანობის ვიდეოები და მიიღეთ ანაზღაურება</h1>
     <p class="lead">ტელეფონი თავსამაგრზე მაგრდება, ხელები თავისუფალი გაქვთ — თქვენ კი ჩვეულებრივად აკეთებთ თქვენს საქმეს.</p>
-    <div class="badge">⏳ 31 დეკემბრის ჩათვლით — ულიმიტოდ</div>
+    <div class="badge" data-until="2026-12-31">⏳ 31 დეკემბრის ჩათვლით — ულიმიტოდ</div>
   </section>
 
   <div class="card">
@@ -278,6 +278,10 @@ const MINUTE_PHONES = {
 const NEED = 'საჭიროა: iPhone 12–18 (16e/17e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.';
 
 const $ = id => document.getElementById(id);
+// „31 დეკემბრის ჩათვლით" — ვადის მერე თავისით ქრება (თბილისის დროით)
+document.querySelectorAll('[data-until]').forEach(el => {
+  if (new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10) > el.dataset.until) el.remove();
+});
 $('h-city').innerHTML = '<option value="">ქალაქი</option>' + CITIES.map(c => `<option>${c}</option>`).join('');
 $('h-brand').innerHTML = '<option value="">ტელეფონის ბრენდი</option>' +
   Object.entries(MINUTE_PHONES).map(([k, [b]]) => `<option value="${k}">${b}</option>`).join('');
