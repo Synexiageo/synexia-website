@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ჩაწერეთ თქვენი სამუშაო — Synexia</title>
+<meta name="description" content="ჩაწერეთ თქვენი სამუშაო ტელეფონით და მიიღეთ 10₾-მდე ყოველ მიღებულ საათზე.">
+<link rel="canonical" href="https://synexia.ge/minute">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08080B">
+<meta property="og:title" content="ჩაწერეთ თქვენი სამუშაო — Synexia">
+<meta property="og:description" content="10₾-მდე ყოველ მიღებულ საათზე — ტელეფონით, თქვენივე სამუშაო ადგილიდან.">
+<meta property="og:image" content="https://synexia.ge/assets/og.jpg">
+<link rel="icon" href="/assets/img-94564b98.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- minute-ის გვერდი კომერციული საქმიანობისთვის (არა დიასახლისი): SMS-ში ეს ლინკი იგზავნება (synexia.ge/minute).
+     მფლობელი, 2026-12-10: „დიასახლისი — 9 ლარამდე, კომერციულ საქმეს თუ აკეთებენ — 10 ლარამდე".
+     ვისთვისაა: ვისაც Shift-ი პროფესიის გამო არ იღებს (ძველი Unq. და ა.შ.), minute კი იღებს.
+     /home-ის ასლია (იგივე ფორმა, leads → mount_orders); ლიდი program='minute'-ით იწერება.
+     ტარიფი თუ შეიცვლება — აქ შეცვალე (.rates). ტელეფონების სია — MINUTE_PHONES. -->
+<!-- Meta Pixel — იგივე, რაც მთავარ გვერდზე. Lead მხოლოდ ბაზაში ჩაწერის შემდეგ იგზავნება. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1046956205093078');
+fbq('track', 'PageView');
+</script>
+<style>
+:root {
+  --bg:#08080B; --bg-soft:#0E0E14; --surface:#12121A; --surface-2:#181822;
+  --line:rgba(255,255,255,.09); --line-soft:rgba(255,255,255,.055);
+  --text:#F4F4F6; --text-mid:#A8A8B8; --text-dim:#6E6E82;
+  --blue:#3B82F6; --cyan:#22D3EE; --money:#34D399; --warn:#FBBF24; --bad:#F87171;
+  --radius:18px; --max:760px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans Georgian',system-ui,sans-serif; background:var(--bg); color:var(--text);
+  line-height:1.65; -webkit-font-smoothing:antialiased; }
+a { color:var(--cyan); text-decoration:none; }
+.inner { max-width:var(--max); margin:0 auto; padding:0 20px; }
+
+header { border-bottom:1px solid var(--line-soft); padding:16px 0; }
+header .inner { display:flex; align-items:center; gap:16px; }
+header img { height:32px; width:auto; }
+header a.back { margin-left:auto; font-size:14px; color:var(--text-mid); }
+
+.hero { padding:34px 0 8px; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:12px; }
+.eyebrow::before { content:""; width:22px; height:1px; background:var(--cyan); opacity:.6; }
+h1 { font-size:clamp(27px,6vw,38px); font-weight:800; line-height:1.18; letter-spacing:-.02em; }
+.lead { color:var(--text-mid); font-size:16.5px; margin-top:12px; }
+.badge { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:6px 13px; border-radius:999px;
+  font-size:14px; font-weight:700; background:rgba(52,211,153,.12); color:var(--money); }
+
+.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:16px 0; }
+.rates { display:grid; grid-template-columns:1fr; gap:12px; }
+.rate { background:var(--surface-2); border:1px solid var(--line-soft); border-radius:14px; padding:16px; }
+.rate b { display:block; font-size:34px; font-weight:800; color:var(--money); line-height:1.1; font-variant-numeric:tabular-nums; }
+.rate b small { font-size:15px; color:var(--text-mid); font-weight:600; }
+.rate span { display:block; margin-top:6px; color:var(--text-mid); font-size:14px; }
+.small { color:var(--text-dim); font-size:13.5px; margin-top:10px; }
+
+h2 { font-size:21px; font-weight:800; margin:30px 0 12px; }
+ol.steps { list-style:none; counter-reset:s; }
+ol.steps li { counter-increment:s; position:relative; padding:0 0 18px 50px; color:var(--text-mid); font-size:15.5px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; font-weight:800; font-size:15px; color:var(--cyan);
+  background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.25); }
+ol.steps li:not(:last-child)::after { content:""; position:absolute; left:17px; top:36px; bottom:4px; width:1px; background:var(--line); }
+ol.steps b { color:var(--text); font-weight:700; }
+
+.mount { display:flex; gap:16px; align-items:center; }
+.mount img { width:110px; height:110px; object-fit:contain; border-radius:14px; background:var(--surface-2); flex:none; }
+.mount b { display:block; font-size:17px; }
+.mount .price b { display:inline; font-size:22px; color:var(--money); }
+.mount .price s { color:var(--text-dim); margin-left:6px; }
+.mount p { color:var(--text-mid); font-size:14.5px; }
+
+.phones li { list-style:none; padding:7px 0; border-bottom:1px solid var(--line-soft); color:var(--text-mid); font-size:15px; }
+.phones li:last-child { border-bottom:0; }
+.phones li b { color:var(--text); }
+
+.office { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.office p { flex:1 1 260px; color:var(--text-mid); font-size:15px; }
+.office p b { color:var(--text); }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:50px; padding:0 20px;
+  border-radius:12px; font-size:15.5px; font-weight:700; border:0; cursor:pointer; font-family:inherit; }
+.btn-primary { background:linear-gradient(135deg,var(--blue),var(--cyan)); color:#04121A; width:100%; margin-top:6px; }
+.btn-primary:disabled { opacity:.6; cursor:default; }
+.btn-ghost { border:1.5px solid var(--line); color:var(--text); background:var(--surface-2); height:46px; }
+
+form .lbl { font-size:13px; font-weight:700; color:var(--text-dim); letter-spacing:.04em; margin:16px 0 8px; }
+form .lbl:first-child { margin-top:0; }
+.field { margin-bottom:10px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.inp { width:100%; height:48px; padding:0 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface-2);
+  color:var(--text); font:inherit; font-size:15.5px; outline:none; transition:border-color .15s; }
+textarea.inp { height:104px; padding:12px 14px; resize:vertical; }
+select.inp { appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--text-dim) 50%),linear-gradient(135deg,var(--text-dim) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size:5px 5px; background-repeat:no-repeat; padding-right:34px; }
+select.inp:disabled { opacity:.55; }
+.inp:focus { border-color:var(--cyan); }
+.inp.bad { border-color:var(--bad); }
+.hint { font-size:13.5px; margin:-2px 0 10px; min-height:0; }
+.pay { color:var(--text-dim); font-size:13.5px; text-align:center; margin-top:10px; }
+.msg { display:none; margin-top:12px; font-size:15px; font-weight:600; }
+
+footer { border-top:1px solid var(--line-soft); padding:28px 0 40px; margin-top:36px; }
+footer .inner { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+footer img { height:30px; width:auto; }
+footer a { color:var(--text-mid); font-size:14px; }
+
+@media (max-width:520px) {
+  .rates, .two { grid-template-columns:1fr; }
+  .mount img { width:84px; height:84px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a href="/"><img src="/assets/logo.webp" alt="Synexia" width="250" height="124"></a>
+    <a class="back" href="#order">შეკვეთა ↓</a>
+  </div>
+</header>
+
+<main class="inner">
+  <section class="hero">
+    <div class="eyebrow">Synexia · Minute</div>
+    <h1>ჩაწერეთ თქვენი სამუშაო ტელეფონით და მიიღეთ ანაზღაურება</h1>
+    <p class="lead">ტელეფონი თავსამაგრზე მაგრდება, ხელები თავისუფალი გაქვთ — თქვენ კი ჩვეულებრივად მუშაობთ.</p>
+  </section>
+
+  <div class="card">
+    <div class="rates">
+      <div class="rate"><b>10₾-მდე <small>/ საათი</small></b><span>ყოველ მიღებულ საათზე</span></div>
+    </div>
+  </div>
+
+  <h2>როგორ დავიწყოთ</h2>
+  <ol class="steps">
+    <li><b>შეავსეთ ფორმა</b> ქვემოთ და შეუკვეთეთ თავსამაგრი — 29₾, გადახდა კურიერთან, მიტანისას.</li>
+    <li><b>ოპერატორი დაგიკავშირდებათ</b>, მიწოდებას შეგითანხმებთ და ყველაფერს აგიხსნით.</li>
+    <li><b>კურიერი მოგიტანთ სამაგრს</b> თქვენს მისამართზე.</li>
+    <li><b>ჩაწერეთ თქვენი საქმე</b> და მიიღეთ ანაზღაურება.</li>
+  </ol>
+
+  <h2>რომელი ტელეფონი გამოდგება</h2>
+  <div class="card">
+    <ul class="phones">
+      <li><b>iPhone 12 – 18</b> (16e და 17e-ს გარდა)</li>
+      <li><b>Samsung Galaxy S21 – S26</b> (FE-ს გარდა)</li>
+      <li><b>Google Pixel 6 – 10</b></li>
+    </ul>
+    <p class="small">სხვა ტელეფონით ჩაწერა ჯერ ვერ მოხერხდება.</p>
+  </div>
+
+  <div class="card office">
+    <p><b>თბილისში ხართ?</b> შეგიძლიათ ოფისშიც მობრძანდეთ — წერეთლის 116, დიდუბე პლაზა, „რადიუსი", მე-4 სართული.</p>
+    <a class="btn btn-ghost" href="/office">📍 გზა და საათები</a>
+  </div>
+
+  <h2 id="order">შეკვეთა</h2>
+  <div class="card">
+    <div class="mount">
+      <img src="/assets/mount-ulanzi-shift.webp" alt="თავსამაგრი ტელეფონის დამჭერით" width="1024" height="1024">
+      <div>
+        <b>თავსამაგრი ტელეფონის დამჭერით</b>
+        <div class="price"><b>29₾</b><s>49₾</s></div>
+        <p>გადახდა კურიერთან, მიტანისას. წინასწარ არაფერს იხდით.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <form novalidate onsubmit="event.preventDefault();submitHome()">
+      <div class="lbl">თქვენ შესახებ</div>
+      <div class="field"><input class="inp" id="h-name" placeholder="სახელი და გვარი" aria-label="სახელი და გვარი" autocomplete="name"></div>
+      <div class="field"><input class="inp" id="h-phone" type="tel" placeholder="ტელეფონი (9 ციფრი)" aria-label="ტელეფონი" inputmode="tel" autocomplete="tel-national" maxlength="20"></div>
+      <div class="field"><textarea class="inp" id="h-detail" placeholder="რა საქმეს აკეთებთ? მაგ.: ტაქსის მძღოლი, გამყიდველი, მზარეული, ხელოსანი" aria-label="რა საქმეს აკეთებთ"></textarea></div>
+      <div class="two">
+        <div class="field">
+          <select class="inp" id="h-employment" aria-label="სტატუსი">
+            <option value="">სტატუსი</option>
+            <option>ფიზიკური პირი</option>
+            <option>ინდ. / მცირე მეწარმე</option>
+            <option>შპს</option>
+          </select>
+        </div>
+        <div class="field"><select class="inp" id="h-city" aria-label="ქალაქი"></select></div>
+      </div>
+
+      <div class="lbl">თქვენი ტელეფონი</div>
+      <div class="two">
+        <div class="field"><select class="inp" id="h-brand" aria-label="ტელეფონის ბრენდი" onchange="brandChange()"></select></div>
+        <div class="field"><select class="inp" id="h-model" aria-label="ტელეფონის მოდელი" onchange="modelHint()" disabled>
+          <option value="">ჯერ ბრენდი აირჩიეთ</option></select></div>
+      </div>
+      <div class="hint" id="h-hint"></div>
+
+      <div class="lbl">სად მოგიტანოთ სამაგრი</div>
+      <div class="field"><input class="inp" id="h-street" placeholder="ზუსტი მისამართი: ქუჩა, სახლი, ბინა (ან სოფელი)" aria-label="მიწოდების მისამართი" autocomplete="street-address"></div>
+
+      <button type="submit" class="btn btn-primary" id="h-btn">შეუკვეთე სამაგრი — 29₾</button>
+      <p class="pay">გადახდა კურიერთან, მიტანისას.</p>
+      <div class="msg" id="h-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <a href="/"><img src="/assets/logo.webp" alt="Synexia" width="250" height="124" loading="lazy"></a>
+    <a href="/privacy.html">კონფიდენციალურობა</a>
+  </div>
+</footer>
+
+<script>
+// ბაზა — იგივე, რაც მთავარ გვერდზე (anon გასაღები მხოლოდ ჩაწერისთვის; leads-ს არ ვკითხულობთ)
+const SB_URL = 'https://tsfzuyujfcacultjexsy.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRzZnp1eXVqZmNhY3VsdGpleHN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNDAzNjEsImV4cCI6MjA5NDYxNjM2MX0.KwxGBmZzezolz860aPbk3zZ1hYNicDai-_n8Ce5StyA';
+
+const SPHERE = 'სხვა';   // კომერციული საქმე — დიასახლისი /home-ზეა
+const MOUNT = { model: 'ulanzi', price: 29 };   // ბაზაში model = ulanzi — მთავარი გვერდის MOUNTS-ის მსგავსად
+
+// ქალაქები — მთავარი გვერდის CITIES-ის ასლი
+const CITIES = ['თბილისი','ბათუმი','რუსთავი','ქუთაისი','გორი','ფოთი','ზუგდიდი','ხაშური','სამტრედია',
+  'მარნეული','ზესტაფონი','სიღნაღი','თელავი','ქობულეთი','ახალციხე','ოზურგეთი','კასპი','ჭიათურა',
+  'გარდაბანი','ბორჯომი','საგარეჯო','ყვარელი','ბოლნისი','ტყიბული','წყალტუბო','ახალქალაქი','მცხეთა',
+  'გურჯაანი','დუშეთი','ქარელი','ლანჩხუთი','ახმეტა','ლაგოდეხი','საჩხერე','დედოფლისწყარო','თერჯოლა',
+  'სენაკი','თეთრიწყარო','აბაშა','მარტვილი','ნინოწმინდა','წალკა','ვალე','ვანი','ხობი','დმანისი',
+  'წალენჯიხა','ბაღდათი','ონი','ჩხოროწყუ','ამბროლაური','ქვარი','ცაგერი','ჩოხატაური','ხონი','მესტია',
+  'სურამი','ადიგენი','ხულო','თიანეთი','ყაზბეგი','ჟინვალი','კაზრეთი','წეროვანი','მარტყოფი','რუისი',
+  'საგურამო','ვაზიანი','ბაკურიანი','ახალგორი','სხვა'];
+
+// minute-ის სტანდარტი: iPhone 12–18 (e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა), Pixel 6–10.
+// [ბაზაში ჩასაწერი სახელი, სიაში ჩანაწერი, გამოდგება?] — სახელები მთავარი გვერდის PHONES-ს ემთხვევა,
+// რომ ბაზამ და CRM-მა ერთნაირად ამოიცნოს. null = მოდელი არ იცის, ოპერატორი დააზუსტებს.
+const IPH = (n, l, ok) => ['iPhone ' + n, l || n, ok];
+const SAM = (n, l, ok) => ['Samsung Galaxy ' + n, l || n, ok];
+const PIX = (n, l, ok) => ['Google Pixel ' + n, l || n, ok];
+const MINUTE_PHONES = {
+  iphone: ['iPhone', [
+    IPH('18', '18 · Air · Pro · Pro Max', true), IPH('17', '17 · Air · Pro · Pro Max', true), IPH('17e', null, false),
+    IPH('16', '16 · Plus · Pro · Pro Max', true), IPH('16e', null, false), IPH('15', '15 · Plus · Pro · Pro Max', true),
+    IPH('14', '14 · Plus · Pro · Pro Max', true), IPH('13', '13 · mini · Pro · Pro Max', true), IPH('12', '12 · mini · Pro · Pro Max', true),
+    IPH('11', '11 · Pro · Pro Max', false), IPH('SE', 'SE (ნებისმიერი)', false), IPH('X', 'X · XR · XS · 8 და უფრო ძველი', false),
+    ['iPhone (მოდელი არ ვიცი)', 'მოდელი არ ვიცი', null],
+  ]],
+  samsung: ['Samsung Galaxy', [
+    SAM('S26', 'S26 · S26+ · S26 Ultra', true), SAM('S25', 'S25 · S25+ · S25 Ultra · S25 Edge', true), SAM('S25 FE', null, false),
+    SAM('S24', 'S24 · S24+ · S24 Ultra', true), SAM('S24 FE', null, false), SAM('S23', 'S23 · S23+ · S23 Ultra', true),
+    SAM('S23 FE', null, false), SAM('S22', 'S22 · S22+ · S22 Ultra', true), SAM('S21', 'S21 · S21+ · S21 Ultra', true),
+    SAM('S21 FE', null, false), SAM('S20', 'S20 · S20+ · S20 Ultra · S20 FE', false),
+    SAM('სხვა მოდელი', 'სხვა Galaxy (A, M, Z, Note…)', false),
+    ['Samsung Galaxy (მოდელი არ ვიცი)', 'მოდელი არ ვიცი', null],
+  ]],
+  pixel: ['Google Pixel', [
+    PIX('10', '10 · 10 Pro', true), PIX('9', '9 · 9a · 9 Pro · 9 Pro XL', true), PIX('8', '8 · 8a · 8 Pro', true),
+    PIX('7 Pro', null, true), PIX('7a', null, true), PIX('7', null, true), PIX('6', '6 · 6a · 6 Pro', true),
+    PIX('5', '5 და უფრო ძველი', false),
+    ['Google Pixel (მოდელი არ ვიცი)', 'მოდელი არ ვიცი', null],
+  ]],
+  other: ['სხვა ბრენდი (Xiaomi, Honor, Huawei…)', [['სხვა ბრენდი', 'სხვა', false]]],
+};
+const NEED = 'საჭიროა: iPhone 12–18 (16e/17e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.';
+
+const $ = id => document.getElementById(id);
+// „31 დეკემბრის ჩათვლით" — ვადის მერე თავისით ქრება (თბილისის დროით)
+document.querySelectorAll('[data-until]').forEach(el => {
+  if (new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10) > el.dataset.until) el.remove();
+});
+$('h-city').innerHTML = '<option value="">ქალაქი</option>' + CITIES.map(c => `<option>${c}</option>`).join('');
+$('h-brand').innerHTML = '<option value="">ტელეფონის ბრენდი</option>' +
+  Object.entries(MINUTE_PHONES).map(([k, [b]]) => `<option value="${k}">${b}</option>`).join('');
+
+function brandChange() {
+  const list = (MINUTE_PHONES[$('h-brand').value] || [])[1] || [];
+  const sel = $('h-model');
+  sel.disabled = !list.length;
+  sel.innerHTML = list.length
+    ? (list.length > 1 ? '<option value="">მოდელი</option>' : '') + list.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')
+    : '<option value="">ჯერ ბრენდი აირჩიეთ</option>';
+  modelHint();
+}
+function verdict() {
+  const list = (MINUTE_PHONES[$('h-brand').value] || [])[1] || [];
+  const row = list.find(r => r[0] === $('h-model').value);
+  return row ? row[2] : undefined;   // true / false / null; undefined = ჯერ არ აურჩევია
+}
+function modelHint() {
+  const v = verdict(), h = $('h-hint');
+  h.textContent = v === true ? '✓ ეს ტელეფონი გამოდგება'
+                : v === false ? '✗ ამ ტელეფონით ჩაწერა ვერ მოხერხდება. ' + NEED
+                : v === null ? 'ოპერატორი ზარისას დააზუსტებს, გამოდგება თუ არა' : '';
+  h.style.color = v === true ? 'var(--money)' : v === false ? 'var(--bad)' : 'var(--warn)';
+}
+
+// ── ბაზა ─────────────────────────────────────────
+const genId = p => p + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+async function sbInsert(table, data) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(data), signal: ctl.signal
+    });
+    if (!res.ok) { const err = new Error(await res.text()); err.status = res.status; throw err; }
+  } finally { clearTimeout(timer); }
+}
+function phoneDigits(raw) {
+  let d = String(raw).replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('995')) d = d.slice(3);
+  if (d.length === 10 && d.startsWith('0')) d = d.slice(1);
+  return d;
+}
+function setMsg(text, ok) { const el = $('h-msg'); el.style.display = 'block'; el.style.color = ok ? 'var(--money)' : 'var(--bad)'; el.textContent = text; }
+function markBad(id) { const el = $(id); if (el) { el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 2500); } }
+
+// საიდან მოვიდა — utm_* ან ის, რომ ამ გვერდიდან (CRM-ის „source" ველში ჩანს)
+function sourceText() {
+  const q = new URLSearchParams(location.search);
+  const pick = k => (q.get(k) || '').trim().slice(0, 120);
+  const src = pick('utm_source') || (q.has('fbclid') ? 'facebook' : '') || 'synexia.ge/minute';
+  return [src, pick('utm_campaign'), pick('utm_term'), pick('utm_content')].filter(Boolean).join(' | ').slice(0, 300);
+}
+
+let SAVED = null;   // ლიდი ჩაიწერა, შეკვეთა ჩავარდა — ხელახლა დაჭერისას ლიდი მეორედ აღარ იწერება
+const BTN = 'შეუკვეთე სამაგრი — 29₾';
+
+async function submitHome() {
+  const name = $('h-name').value.trim(), phone = $('h-phone').value.trim(), detail = $('h-detail').value.trim();
+  const empl = $('h-employment').value, city = $('h-city').value, model = $('h-model').value, street = $('h-street').value.trim();
+  const digits = phoneDigits(phone), btn = $('h-btn');
+
+  if (!name)               { setMsg('სახელი სავალდებულოა', false); return markBad('h-name'); }
+  if (digits.length !== 9) { setMsg('ტელეფონი უნდა შეიცავდეს 9 ციფრს', false); return markBad('h-phone'); }
+  if (!detail)             { setMsg('მოკლედ დაწერეთ, რა საქმეს აკეთებთ', false); return markBad('h-detail'); }
+  if (!empl)               { setMsg('აირჩიეთ სტატუსი: ფიზიკური პირი, ინდ. / მცირე მეწარმე ან შპს', false); return markBad('h-employment'); }
+  if (!city)               { setMsg('ქალაქი სავალდებულოა', false); return markBad('h-city'); }
+  if (!model)              { setMsg('აირჩიეთ ტელეფონის ბრენდი და მოდელი', false); return markBad($('h-brand').value ? 'h-model' : 'h-brand'); }
+  if (verdict() === false) { setMsg('ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გიგზავნით. ' + NEED, false); return markBad('h-model'); }
+  if (street.length < 4)   { setMsg('მიუთითეთ ზუსტი მისამართი, სადაც სამაგრი მოგიტანოთ', false); return markBad('h-street'); }
+
+  btn.disabled = true; btn.textContent = 'იგზავნება...';
+  const done = () => { btn.disabled = false; btn.textContent = BTN; };
+
+  let leadId = SAVED && SAVED.digits === digits ? SAVED.id : null;
+  if (!leadId) {
+    // note-ის ფორმატი მთავარი გვერდისაა — ბაზის ტრიგერები და CRM მას კითხულობს
+    const note = [`სფერო: ${SPHERE}`, `სამუშაო: ${detail}`, `დასაქმება: ${empl}`, `ქალაქი: ${city}`, `მობილური: ${model}`].join(' | ');
+    const lead = {
+      id: genId('WEB'), name, phone: digits === phone.replace(/\D/g, '') ? phone : digits, status: 'New Lead',
+      reg_date: new Date().toISOString().split('T')[0], city, note, source: sourceText(), program: 'minute'
+    };
+    let saved = false;
+    try { await sbInsert('leads', lead); saved = true; }
+    catch (e) {
+      // program ან source თუ ჩაწერა ვერ მოხერხდა, ლიდი მათ გარეშე მაინც ჩაიწეროს (წყარო „synexia.ge/minute" ოპერატორს ეტყვის)
+      try { delete lead.program; await sbInsert('leads', lead); saved = true; }
+      catch (e1) {
+      try { delete lead.source; await sbInsert('leads', lead); saved = true; }
+      catch (e2) { saved = e2.status === 409; }   // 409 = პირველი ცდა ჩაიწერა, პასუხი დაიკარგა
+      }
+    }
+    if (!saved) { setMsg('ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ თავიდან.', false); return done(); }
+    leadId = lead.id;
+    SAVED = { digits, id: leadId };
+    try { if (window.fbq) fbq('track', 'Lead', { content_name: 'registration_minute' }, { eventID: leadId }); } catch (e) {}
+  }
+
+  const order = { name, phone: '+995' + digits, address: city + ', ' + street, status: 'new',
+                  model: MOUNT.model, price: MOUNT.price, lead_id: leadId };
+  let ordered = false;
+  try { await sbInsert('mount_orders', order); ordered = true; } catch (e) {}
+  if (!ordered) {
+    setMsg('განაცხადი მიღებულია, მაგრამ სამაგრის შეკვეთა ვერ ჩაიწერა. დააჭირეთ ღილაკს ხელახლა — განაცხადი მეორედ არ გაიგზავნება.', false);
+    return done();
+  }
+
+  SAVED = null;
+  setMsg('✓ შეკვეთა მიღებულია! ოპერატორი დაგიკავშირდებათ და მიწოდებას შეგითანხმებთ. სამაგრის ფასს (29₾) კურიერს უხდით.', true);
+  btn.textContent = '✓ გაგზავნილია';
+  ['h-name', 'h-phone', 'h-detail', 'h-street', 'h-brand'].forEach(id => $(id).value = '');
+  brandChange();
+  setTimeout(done, 4000);
+}
+</script>
+</body>
+</html>
