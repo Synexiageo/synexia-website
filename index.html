@@ -162,6 +162,9 @@ h1 .grad {
 }
 .hero-sub { font-size:clamp(16px,2vw,19px); color:var(--text-mid); margin-top:22px; max-width:50ch; }
 .hero-sub b { color:var(--text); font-weight:700; }
+.hero-home { display:inline-block; margin-top:14px; line-height:1.5; padding:8px 14px; border-radius:12px;
+  font-size:14.5px; color:var(--text); background:rgba(52,211,153,.10); border:1px solid rgba(52,211,153,.28); }
+.hero-home b { color:var(--money); }
 .hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
 .hero-stats {
   display:flex; flex-wrap:wrap; gap:clamp(20px,4vw,44px); margin-top:44px;
@@ -574,6 +577,8 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
             შენს საქმეს ისედაც აკეთებ. დაიმაგრე ტელეფონი, ჩაიწერე და იმავე სამუშაოში
             <b>25₾-მდე მიიღე ყოველ მიღებულ საათზე</b> — ხელების მოძრაობა მომავლის რობოტებს ასწავლის.
           </p>
+          <!-- ორი ტარიფი (2026-12-10): სტანდარტული საქმეები 25₾-მდე, დიასახლისი 9₾-მდე — მისთვის ცალკე გვერდია /home -->
+          <a class="hero-home" href="/home">🏠 დიასახლისი ხარ? შენი ტარიფია <b>9₾-მდე</b> საათში — ცალკე შეთავაზება →</a>
           <div class="hero-cta">
             <button class="btn btn-primary" onclick="goReg()">დარეგისტრირდი და შეუკვეთე სამაგრი</button>
             <a href="#phone" class="btn btn-ghost">ჩემი ტელეფონი გამოდგება?</a>
@@ -581,7 +586,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
           <div class="hero-stats">
             <div>
               <div class="hstat-v money">25₾-მდე</div>
-              <div class="hstat-l">მიღებულ საათზე</div>
+              <div class="hstat-l">მიღებულ საათზე · დიასახლისი 9₾-მდე</div>
             </div>
             <div>
               <div class="hstat-v" id="statPeople">5000+</div>
@@ -631,6 +636,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
             </button>
             <div class="multi-drop" id="r-sphere-drop"></div>
           </div>
+          <div class="calc-note" id="r-sphere-note" style="margin:-4px 0 12px;display:none">დიასახლისის საქმის ტარიფი 9₾-მდეა მიღებულ საათზე. <a href="/home">დეტალურად →</a></div>
           <div class="field"><textarea class="inp" id="r-detail" placeholder="დეტალურად აღწერეთ თქვენი სამუშაო" aria-label="სამუშაოს აღწერა"></textarea></div>
           <div class="two">
             <div class="field">
@@ -721,7 +727,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       </div>
     </div>
     <p class="calc-note rv" style="margin-top:18px">
-      ეს ჭერია და არა დაპირება. გაანგარიშება ნაჩვენებია მაქსიმალური ტარიფით — 25₾ მიღებულ საათზე. ერთ ადგილზე თვეში მაქსიმუმ
+      ეს ჭერია და არა დაპირება. გაანგარიშება ნაჩვენებია სტანდარტული საქმის მაქსიმალური ტარიფით — 25₾ მიღებულ საათზე (დიასახლისის ტარიფი 9₾-მდეა). ერთ ადგილზე თვეში მაქსიმუმ
       100 მიღებული საათი ითვლება — ანუ 2 500₾.
     </p>
   </div>
@@ -793,7 +799,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
         <h4><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> გამოდგება</h4>
         <div class="hint">ეს სფეროები ყველაზე მოთხოვნადია</div>
         <div class="chips">
-          <span class="chip">დიასახლისის საქმე</span>
+          <a class="chip" href="/home">დიასახლისის საქმე · 9₾-მდე</a>
           <span class="chip">ხელოსნობა</span>
           <span class="chip">სანტექნიკა</span>
           <span class="chip">ელექტრიკოსობა</span>
@@ -992,7 +998,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       </details>
       <details>
         <summary>როდის მივიღებ ანაზღაურებას?</summary>
-        <div class="ans">ჩაწერილი საათები ჯერ ხარისხზე მოწმდება. მიღებული საათები ითვლება 25₾-მდე ტარიფით და თანხა შენს საბანკო ანგარიშზე ირიცხება. ზუსტ გრაფიკს ოპერატორი გეტყვის რეგისტრაციის შემდეგ.</div>
+        <div class="ans">ჩაწერილი საათები ჯერ ხარისხზე მოწმდება. მიღებული საათები ითვლება 25₾-მდე ტარიფით (დიასახლისის საქმე — 9₾-მდე) და თანხა შენს საბანკო ანგარიშზე ირიცხება. ზუსტ გრაფიკს ოპერატორი გეტყვის რეგისტრაციის შემდეგ.</div>
       </details>
       <details>
         <summary>სამსახური უნდა მივატოვო?</summary>
@@ -1097,6 +1103,8 @@ function sphereChange(p) {
   const btn = document.getElementById(p + '-sphere-btn');
   lbl.textContent = picked.length ? picked.join(', ') : '— აირჩიეთ პროფესია / სფერო —';
   btn.classList.toggle('has-val', picked.length > 0);
+  const hwNote = document.getElementById(p + '-sphere-note');
+  if (hwNote) hwNote.style.display = picked.includes('დიასახლისი') ? 'block' : 'none';
   if (p === 'r') regModelHint();
 }
 document.addEventListener('click', e => {
