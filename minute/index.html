@@ -128,6 +128,14 @@ footer a { color:var(--text-mid); font-size:14px; }
   .rates, .rates.two-rates, .two { grid-template-columns:1fr; }
   .mount img { width:84px; height:84px; }
 }
+/* თბილისი: ოფისში თუ კურიერით */
+.pick { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.pick-opt { display:flex; flex-direction:column; gap:2px; padding:10px 12px; border:1.5px solid rgba(255,255,255,.15); border-radius:12px; cursor:pointer; position:relative; }
+.pick-opt input { position:absolute; opacity:0; pointer-events:none; }
+.pick-opt b { font-size:14px; }
+.pick-opt small { font-size:12px; opacity:.7; }
+.pick-opt:has(input:checked) { border-color:var(--money, #22c55e); box-shadow:0 0 0 1px var(--money, #22c55e) inset; }
+.pick.bad .pick-opt { border-color:#ef4444; }
 </style>
 </head>
 <body>
@@ -220,11 +228,22 @@ footer a { color:var(--text-mid); font-size:14px; }
       </div>
       <div class="hint" id="h-hint"></div>
 
-      <div class="lbl">სად მოგიტანოთ სამაგრი</div>
-      <div class="field"><input class="inp" id="h-street" placeholder="ზუსტი მისამართი: ქუჩა, სახლი, ბინა (ან სოფელი)" aria-label="მიწოდების მისამართი" autocomplete="street-address"></div>
+      <div class="lbl" id="h-step3">სად მოგიტანოთ სამაგრი</div>
+      <!-- 2026-12-11: თბილისელი ირჩევს — ოფისში უფასოდ (მხოლოდ ლიდი + სავარაუდო დღე/საათი, minute — 3 დღის ვადაში)
+           თუ კურიერით (ლიდი + შეკვეთა). ოფისის საათები: /office → HOURS -->
+      <div class="pick" id="h-pick" style="display:none" role="radiogroup" aria-label="როგორ აიღებთ სამაგრს">
+        <label class="pick-opt"><input type="radio" name="h-how" value="office" onchange="pickupUI()"><b>🏢 ოფისში — უფასოდ</b><small>წერეთლის 116, დიდუბე პლაზა</small></label>
+        <label class="pick-opt"><input type="radio" name="h-how" value="courier" onchange="pickupUI()"><b>🚚 კურიერით — 29₾</b><small>გადახდა მიტანისას</small></label>
+      </div>
+      <div class="two" id="h-visit" style="display:none">
+        <div class="field"><select class="inp" id="h-day" aria-label="რომელ დღეს მოხვალთ" onchange="fillSlots()"></select></div>
+        <div class="field"><select class="inp" id="h-time" aria-label="დაახლოებით რომელ საათზე"></select></div>
+      </div>
+      <div class="hint" id="h-visit-note" style="display:none">„რადიუსი", მე-4 სართული · სამშაბათს დასვენებაა · <a href="/office">გზა და საათები →</a></div>
+      <div class="field" id="h-street-wrap"><input class="inp" id="h-street" placeholder="ზუსტი მისამართი: ქუჩა, სახლი, ბინა (ან სოფელი)" aria-label="მიწოდების მისამართი" autocomplete="street-address"></div>
 
       <button type="submit" class="btn btn-primary" id="h-btn">შეუკვეთე სამაგრი — 29₾</button>
-      <p class="pay">გადახდა კურიერთან, მიტანისას. თბილისში ხართ? სამაგრი <a href="/office">ოფისში უფასოდ</a> აიღეთ.</p>
+      <p class="pay" id="h-pay">გადახდა კურიერთან, მიტანისას. თბილისში ხართ? სამაგრი <a href="/office">ოფისში უფასოდ</a> აიღეთ.</p>
       <div class="msg" id="h-msg" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -350,7 +369,63 @@ function sourceText() {
 }
 
 let SAVED = null;   // ლიდი ჩაიწერა, შეკვეთა ჩავარდა — ხელახლა დაჭერისას ლიდი მეორედ აღარ იწერება
-const BTN = 'შეუკვეთე სამაგრი — 29₾';
+const BTN0 = 'შეუკვეთე სამაგრი — 29₾';
+const BTN = () => isOffice() ? 'დარეგისტრირდი — სამაგრი ოფისში უფასოდ' : BTN0;
+
+// ── თბილისი: ოფისში თუ კურიერით ─────────────────
+// ოფისის საათები /office გვერდისაა (HOURS) — იქ თუ შეიცვალა, აქაც შეცვალე.
+// ყოველდღე 11:00–19:00, სამშაბათს დასვენება; 15:00–16:00 შესვენებაა — ამ დროს ვერ აირჩევს.
+const OFFICE_HOURS = { 0: [11, 19], 1: [11, 19], 2: null, 3: [11, 19], 4: [11, 19], 5: [11, 19], 6: [11, 19] };
+const VISIT_DAYS = 3;   // minute-ის ლიდი მაქსიმუმ 3 დღეში უნდა მოვიდეს (Shift — 1 კვირა)
+const GE_WD = ['კვი', 'ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ'];
+const pickHow = () => (document.querySelector('input[name="h-how"]:checked') || {}).value || '';
+const isOffice = () => $('h-city').value === 'თბილისი' && pickHow() === 'office';
+const tbNow = () => new Date(Date.now() + 4 * 3600e3);
+function officeSlots(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00Z'), w = OFFICE_HOURS[d.getUTCDay()];
+  if (!w) return [];
+  const now = tbNow(), today = now.toISOString().slice(0, 10);
+  const minM = dateStr === today ? now.getUTCHours() * 60 + now.getUTCMinutes() + 30 : 0;
+  const out = [];
+  for (let m = w[0] * 60; m <= w[1] * 60 - 30; m += 30) {
+    if (m >= 15 * 60 && m < 16 * 60) continue;
+    if (m < minM) continue;
+    out.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+  }
+  return out;
+}
+function fillDays() {
+  const sel = $('h-day'), cur = sel.value, t = tbNow(), opts = [];
+  for (let i = 0; i <= VISIT_DAYS; i++) {
+    const d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + i));
+    const ds = d.toISOString().slice(0, 10);
+    const lbl = (i === 0 ? 'დღეს, ' : i === 1 ? 'ხვალ, ' : '') + GE_WD[d.getUTCDay()] + ' ' + ds.slice(8) + '.' + ds.slice(5, 7);
+    if (!officeSlots(ds).length) {
+      opts.push(`<option value="${ds}" disabled>${lbl} — ${OFFICE_HOURS[d.getUTCDay()] ? 'ადგილი აღარ არის' : 'დასვენება, ადგილი არ არის'}</option>`);
+      continue;
+    }
+    opts.push(`<option value="${ds}">${lbl}</option>`);
+  }
+  sel.innerHTML = '<option value="">რომელ დღეს მოხვალთ?</option>' + opts.join('');
+  if (cur && sel.querySelector(`option[value="${cur}"]:not([disabled])`)) sel.value = cur;
+  fillSlots();
+}
+function fillSlots() {
+  const day = $('h-day').value, sel = $('h-time'), cur = sel.value, sl = day ? officeSlots(day) : [];
+  sel.innerHTML = `<option value="">${day ? 'დაახლ. რომელ საათზე?' : 'ჯერ დღე აირჩიეთ'}</option>` + sl.map(x => `<option>${x}</option>`).join('');
+  sel.disabled = !day;
+  if (cur && sl.includes(cur)) sel.value = cur;
+}
+function pickupUI() {
+  const tb = $('h-city').value === 'თბილისი', off = isOffice();
+  const show = (id, on, disp) => { const e = $(id); if (e) e.style.display = on ? (disp || '') : 'none'; };
+  show('h-pick', tb, 'grid'); show('h-visit', off); show('h-visit-note', off);
+  show('h-street-wrap', !off); show('h-pay', !off);
+  $('h-step3').textContent = tb ? 'როგორ აიღებთ სამაგრს' : 'სად მოგიტანოთ სამაგრი';
+  if (off) fillDays();
+  if (!$('h-btn').disabled) $('h-btn').textContent = BTN();
+}
+document.addEventListener('DOMContentLoaded', () => $('h-city').addEventListener('change', pickupUI));
 
 async function submitHome() {
   const name = $('h-name').value.trim(), phone = $('h-phone').value.trim(), detail = $('h-detail').value.trim();
@@ -364,22 +439,36 @@ async function submitHome() {
   if (!city)               { setMsg('ქალაქი სავალდებულოა', false); return markBad('h-city'); }
   if (!model)              { setMsg('აირჩიეთ ტელეფონის ბრენდი და მოდელი', false); return markBad($('h-brand').value ? 'h-model' : 'h-brand'); }
   if (verdict() === false) { setMsg('ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გიგზავნით. ' + NEED, false); return markBad('h-model'); }
-  if (street.length < 4)   { setMsg('მიუთითეთ ზუსტი მისამართი, სადაც სამაგრი მოგიტანოთ', false); return markBad('h-street'); }
+  const office = isOffice(), vDay = $('h-day').value, vTime = $('h-time').value;
+  if (city === 'თბილისი' && !pickHow()) { setMsg('აირჩიეთ: სამაგრს ოფისში უფასოდ აიღებთ თუ კურიერით მოგიტანოთ', false); return markBad('h-pick'); }
+  if (office && !vDay)     { setMsg('აირჩიეთ, რომელ დღეს მოხვალთ ოფისში', false); return markBad('h-day'); }
+  if (office && !vTime)    { setMsg('აირჩიეთ, დაახლოებით რომელ საათზე მოხვალთ', false); return markBad('h-time'); }
+  if (!office && street.length < 4) { setMsg('მიუთითეთ ზუსტი მისამართი, სადაც სამაგრი მოგიტანოთ', false); return markBad('h-street'); }
+  const visitLbl = office ? $('h-day').selectedOptions[0].text + ', ' + vTime : '';
 
   btn.disabled = true; btn.textContent = 'იგზავნება...';
-  const done = () => { btn.disabled = false; btn.textContent = BTN; };
+  const done = () => { btn.disabled = false; btn.textContent = BTN(); };
 
   let leadId = SAVED && SAVED.digits === digits ? SAVED.id : null;
   if (!leadId) {
     // note-ის ფორმატი მთავარი გვერდისაა — ბაზის ტრიგერები და CRM მას კითხულობს
-    const note = [`სფერო: ${SPHERE}`, `სამუშაო: ${detail}`, `დასაქმება: ${empl}`, `ქალაქი: ${city}`, `მობილური: ${model}`].join(' | ');
+    const note = [`სფერო: ${SPHERE}`, `სამუშაო: ${detail}`, `დასაქმება: ${empl}`, `ქალაქი: ${city}`, `მობილური: ${model}`,
+                  office && `სამაგრი: ოფისში აიღებს უფასოდ · მოვა ${visitLbl}`].filter(Boolean).join(' | ');
     const lead = {
       id: genId('WEB'), name, phone: digits === phone.replace(/\D/g, '') ? phone : digits, status: 'New Lead',
       reg_date: new Date().toISOString().split('T')[0], city, note, source: sourceText(), program: 'minute'
     };
+    // ოფისში მოსვლა: შეკვეთა არ იქმნება — დრო CRM-ის კალენდარში ჯდება
+    if (office) Object.assign(lead, { next_contact: vDay, next_contact_time: vTime, next_contact_note: '🏢 საიტიდან: ოფისში მოვა სამაგრისთვის' });
     let saved = false;
     try { await sbInsert('leads', lead); saved = true; }
     catch (e) {
+      // ვიზიტის ველები თუ ბაზამ არ მიიღო — დრო note-შიც წერია
+      if (office) {
+        try { delete lead.next_contact; delete lead.next_contact_time; delete lead.next_contact_note; await sbInsert('leads', lead); saved = true; }
+        catch (e0) { saved = e0.status === 409; }
+      }
+      if (!saved)
       // program ან source თუ ჩაწერა ვერ მოხერხდა, ლიდი მათ გარეშე მაინც ჩაიწეროს (წყარო „synexia.ge/minute" ოპერატორს ეტყვის)
       try { delete lead.program; await sbInsert('leads', lead); saved = true; }
       catch (e1) {
@@ -391,6 +480,18 @@ async function submitHome() {
     leadId = lead.id;
     SAVED = { digits, id: leadId };
     try { if (window.fbq) fbq('track', 'Lead', { content_name: 'registration_minute' }, { eventID: leadId }); } catch (e) {}
+  }
+
+  // ოფისში აიღებს — მხოლოდ ლიდი, შეკვეთა არ იქმნება
+  if (office) {
+    SAVED = null;
+    setMsg(`✓ განაცხადი მიღებულია! გელოდებით ოფისში — ${visitLbl}: წერეთლის 116, დიდუბე პლაზა, „რადიუსი", მე-4 სართული. სამაგრს ადგილზე უფასოდ მიიღებთ.`, true);
+    btn.textContent = '✓ გაგზავნილია';
+    ['h-name', 'h-phone', 'h-detail', 'h-street', 'h-brand', 'h-day'].forEach(id => $(id).value = '');
+    document.querySelectorAll('input[name="h-how"]').forEach(r => r.checked = false);
+    brandChange(); pickupUI();
+    setTimeout(done, 4000);
+    return;
   }
 
   const order = { name, phone: '+995' + digits, address: city + ', ' + street, status: 'new',
@@ -406,7 +507,8 @@ async function submitHome() {
   setMsg('✓ შეკვეთა მიღებულია! ოპერატორი დაგიკავშირდებათ და მიწოდებას შეგითანხმებთ. სამაგრის ფასს (29₾) კურიერს უხდით.', true);
   btn.textContent = '✓ გაგზავნილია';
   ['h-name', 'h-phone', 'h-detail', 'h-street', 'h-brand'].forEach(id => $(id).value = '');
-  brandChange();
+  document.querySelectorAll('input[name="h-how"]').forEach(r => r.checked = false);
+  brandChange(); pickupUI();
   setTimeout(done, 4000);
 }
 </script>

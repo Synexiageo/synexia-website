@@ -130,8 +130,8 @@ footer a { color:var(--text-mid); font-size:14px; }
       <tr data-d="3"><td>ოთხშაბათი</td><td>11:00 – 19:00</td></tr>
       <tr data-d="4"><td>ხუთშაბათი</td><td>11:00 – 19:00</td></tr>
       <tr data-d="5"><td>პარასკევი</td><td>11:00 – 19:00</td></tr>
-      <tr data-d="6"><td>შაბათი</td><td>12:00 – 19:00</td></tr>
-      <tr data-d="0"><td>კვირა</td><td>12:00 – 19:00</td></tr>
+      <tr data-d="6"><td>შაბათი</td><td>11:00 – 19:00</td></tr>
+      <tr data-d="0"><td>კვირა</td><td>11:00 – 19:00</td></tr>
     </table>
     <p class="note">შესვენება ყოველდღე 15:00 – 16:00.</p>
   </div>
@@ -146,7 +146,7 @@ footer a { color:var(--text-mid); font-size:14px; }
 
 <script>
 // „ახლა ღიაა / დახურულია" — თბილისის დროით (UTC+4), რა საათიც არ უნდა ჰქონდეს ტელეფონს
-const HOURS = { 0: [12, 19], 1: [11, 19], 2: null, 3: [11, 19], 4: [11, 19], 5: [11, 19], 6: [12, 19] };
+const HOURS = { 0: [11, 19], 1: [11, 19], 2: null, 3: [11, 19], 4: [11, 19], 5: [11, 19], 6: [11, 19] };   // 12-11: შაბათ-კვირაც 11-დან (მფლობელი)
 (function () {
   const t = new Date(Date.now() + 4 * 3600e3);
   const d = t.getUTCDay(), h = t.getUTCHours() + t.getUTCMinutes() / 60;
