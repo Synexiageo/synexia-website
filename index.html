@@ -784,7 +784,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       <details class="ph-list">
         <summary><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> ნახე სრული ჩამონათვალი</summary>
         <div class="ph-list-body">
-          <div class="ph-row"><b>iPhone</b><span>11 და ზემოთ — ყველა ზომა (mini / Plus / Pro / Pro Max). საჭიროა iOS 17.4 ან უფრო ახალი.</span></div>
+          <div class="ph-row"><b>iPhone</b><span>11 და ზემოთ — ყველა ზომა (mini / Plus / Pro / Pro Max), 16e და 17e-ს გარდა. საჭიროა iOS 17.4 ან უფრო ახალი.</span></div>
           <div class="ph-row"><b>Galaxy S</b><span>S20-დან S26-მდე — FE, Ultra, +, Edge, Slim და Active ვარიანტებიც.</span></div>
           <div class="ph-row"><b>Galaxy A</b><span>A51, A52, A53, A54, A55, A56, A57 და A72.</span></div>
           <div class="ph-row"><b>Galaxy Note</b><span>Note 20 (და Note 20 Ultra).</span></div>
@@ -1203,9 +1203,9 @@ const PHONES = {
   iphone: ['iPhone', [
     IPH('18', '18 · Air · Pro · Pro Max', true, true),
     IPH('17', '17 · Air · Pro · Pro Max', true, true),
-    IPH('17e', null, true, false),
+    IPH('17e', null, false, false),
     IPH('16', '16 · Plus · Pro · Pro Max', true, true),
-    IPH('16e', null, true, false),
+    IPH('16e', null, false, false),
     IPH('15', '15 · Plus · Pro · Pro Max', true, true),
     IPH('14', '14 · Plus · Pro · Pro Max', true, true),
     IPH('13', '13 · mini · Pro · Pro Max', true, true),
