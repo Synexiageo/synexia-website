@@ -1493,6 +1493,14 @@ async function submitReg() {
   if (!empl)             { setMsg(msg, 'სტატუსი სავალდებულოა: ფიზიკური პირი, ინდ. / მცირე მეწარმე ან შპს', false); markBad(['r-employment']); return; }
   if (!city)             { setMsg(msg, 'ქალაქი სავალდებულოა', false); markBad(['r-city']); return; }
   if (!model)            { setMsg(msg, 'აირჩიეთ ტელეფონის ბრენდი და მოდელი', false); markBad([document.getElementById('r-brand').value ? 'r-model' : 'r-brand']); return; }
+  // ცნობილი შეუფერებელი ტელეფონი — არც ოფისში ვიზიტი, არც კურიერი: სამაგრს ტყუილად არ ვყიდით
+  const pv = phoneVerdict();
+  if (pv.k === 'no') {
+    setMsg(msg, pv.home
+      ? '✗ ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გთავაზობთ. საჭიროა: iPhone 12–18 (e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.'
+      : '✗ ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გთავაზობთ. ვარგისი მოდელების სია — „ჩემი ტელეფონი გამოდგება?“ განყოფილებაში.', false);
+    markBad(['r-model']); return;
+  }
   const office  = isOffice();
   const vDay    = document.getElementById('m-day').value, vTime = document.getElementById('m-time').value;
   if (city === 'თბილისი' && !pickHow()) { setMsg(msg, 'აირჩიეთ: სამაგრს ოფისში უფასოდ აიღებთ თუ კურიერით მოგიტანოთ', false); markBad(['m-pick']); return; }
