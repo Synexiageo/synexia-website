@@ -96,3 +96,36 @@ function phCheck(raw) {
 }
 
 window.phCheck = phCheck;
+
+// ── 2026-12-19-დან საიტზე ყველასთვის ერთი სია ──────────────────────
+// iPhone 12–18 (16e/17e-ს გარდა) · Galaxy S21–S26 (FE-ს გარდა) · Pixel 6–10.
+// ბაზაში იგივე წესია: minute_phone_is_no + office_invite_ok-ის რეგექსი.
+const PH_NUM = t => { const m = t.match(/(?<!\d)(\d{1,2})(?!\d)/); return m ? +m[1] : null; };
+const PH_ALLOW_ONE = {
+  iphone: t => {
+    if (/1[6-9]\s?e(?![a-z0-9])/.test(t)) return false;
+    if (/(?<![a-z0-9])(xr|xs|se|x)(?![a-z0-9])/.test(t)) return false;
+    const n = PH_NUM(t);
+    return n == null ? null : n >= 12 && n <= 18;
+  },
+  samsung: t => {
+    if (!/\d/.test(t)) return null;
+    if (/(?<![a-z])fe(?![a-z])/.test(t) || /note|flip|fold/.test(t)) return false;
+    const s = t.match(/(?<![a-z0-9])s\s?(\d{1,2})(?!\d)/);
+    if (s) return +s[1] >= 21 && +s[1] <= 26;
+    if (/(?<![a-z0-9])[amjcz]\s?\d/.test(t)) return false;
+    const n = PH_NUM(t);
+    if (n == null) return null;
+    return n >= 21 && n <= 26 ? null : false;   // „სამსუნგი 23" — S23 თუ A23, ვერ ვიცით
+  },
+  pixel: t => { const n = PH_NUM(t); return n == null ? null : n >= 6 && n <= 10; },
+};
+function phCheckOne(raw) {
+  const t = phNorm(raw);
+  if (!t || PH_JUNK.test(t)) return null;
+  const b = phBrand(t);
+  if (!b) return null;
+  const rule = PH_ALLOW_ONE[b];
+  return rule ? rule(t) : false;
+}
+window.phCheckOne = phCheckOne;

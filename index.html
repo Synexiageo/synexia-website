@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="ka">
 <head>
-<!-- ⛔ 2026-12-19: Shift-ზე ჩაწერა გაუქმდა — მთავარი გვერდი დროებით /minute-ზე გადადის (utm/fbclid გადაჰყვება).
-     დასაბრუნებლად ეს ორი ხაზი წაშალე. -->
-<script>location.replace('/minute/' + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=/minute/"></noscript>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Synexia — იმუშავე ერთხელ, გამოიმუშავე ორჯერ</title>
-<meta name="description" content="ჩაიწერე შენი ყოველდღიური სამუშაო სმარტფონით და გამოიმუშავე 25₾-მდე მიღებულ საათზე. Synexia — MicroAGI-ის ოფიციალური პარტნიორი საქართველოში.">
+<meta name="description" content="ჩაიწერე შენი ყოველდღიური სამუშაო სმარტფონით და გამოიმუშავე 10₾-მდე მიღებულ საათზე. Synexia — MicroAGI-ის ოფიციალური პარტნიორი საქართველოში.">
 <link rel="canonical" href="https://synexia.ge/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://synexia.ge/">
 <meta property="og:title" content="იმუშავე ერთხელ, გამოიმუშავე ორჯერ — Synexia">
-<meta property="og:description" content="შენი ხელების მოძრაობა მომავლის AI-ს ამზადებს. 25₾-მდე მიღებულ საათზე, სმარტფონით, შენივე სამუშაო ადგილიდან.">
+<meta property="og:description" content="შენი ხელების მოძრაობა მომავლის AI-ს ამზადებს. 10₾-მდე მიღებულ საათზე, სმარტფონით, შენივე სამუშაო ადგილიდან.">
 <meta property="og:image" content="https://synexia.ge/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -587,9 +583,9 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
           <h1>იმუშავე ერთხელ,<br><span class="grad">გამოიმუშავე ორჯერ</span></h1>
           <p class="hero-sub">
             შენს საქმეს ისედაც აკეთებ. დაიმაგრე ტელეფონი, ჩაიწერე და იმავე სამუშაოში
-            <b>25₾-მდე მიიღე ყოველ მიღებულ საათზე</b> — ხელების მოძრაობა მომავლის რობოტებს ასწავლის.
+            <b>10₾-მდე მიიღე ყოველ მიღებულ საათზე</b> — ხელების მოძრაობა მომავლის რობოტებს ასწავლის.
           </p>
-          <!-- ორი ტარიფი (2026-12-10): სტანდარტული საქმეები 25₾-მდე, დიასახლისი 9₾-მდე — მისთვის ცალკე გვერდია /home -->
+          <!-- ორი ტარიფი (2026-12-10): სტანდარტული საქმეები 10₾-მდე, დიასახლისი 9₾-მდე — მისთვის ცალკე გვერდია /home -->
           <a class="hero-home" href="/home">🏠 დიასახლისი ხარ? შენი ტარიფია <b>9₾-მდე</b> საათში — ცალკე შეთავაზება →</a>
           <div class="hero-cta">
             <button class="btn btn-primary" onclick="goReg()">დარეგისტრირდი და შეუკვეთე სამაგრი</button>
@@ -597,7 +593,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
           </div>
           <div class="hero-stats">
             <div>
-              <div class="hstat-v money">25₾-მდე</div>
+              <div class="hstat-v money">10₾-მდე</div>
               <div class="hstat-l">მიღებულ საათზე · დიასახლისი 9₾-მდე</div>
             </div>
             <div>
@@ -743,18 +739,18 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
         </div>
       </div>
       <div class="card calc-out">
-        <div class="calc-amount"><span id="calcSum">1 625₾</span><small>-მდე</small></div>
+        <div class="calc-amount"><span id="calcSum">650₾</span><small>-მდე</small></div>
         <div class="calc-period">თვეში — თუ ყველა ჩაწერილი საათი მიიღება</div>
         <div class="calc-split">
-          <div><div class="v" id="calcWeek">375₾</div><div class="l">კვირაში, მაქსიმუმ</div></div>
+          <div><div class="v" id="calcWeek">150₾</div><div class="l">კვირაში, მაქსიმუმ</div></div>
           <div><div class="v" id="calcHours">65</div><div class="l">საათი თვეში</div></div>
         </div>
         <p class="calc-warn">რეალური თანხა შეიძლება ნაკლები იყოს: ყველა ჩაწერილი საათი არ მიიღება და ტარიფი სამუშაოზეა დამოკიდებული.</p>
       </div>
     </div>
     <p class="calc-note rv" style="margin-top:18px">
-      ეს ჭერია და არა დაპირება. გაანგარიშება ნაჩვენებია სტანდარტული საქმის მაქსიმალური ტარიფით — 25₾ მიღებულ საათზე (დიასახლისის ტარიფი 9₾-მდეა). ერთ ადგილზე თვეში მაქსიმუმ
-      100 მიღებული საათი ითვლება — ანუ 2 500₾.
+      ეს ჭერია და არა დაპირება. გაანგარიშება ნაჩვენებია სტანდარტული საქმის მაქსიმალური ტარიფით — 10₾ მიღებულ საათზე (დიასახლისის ტარიფი 9₾-მდეა). ერთ ადგილზე თვეში მაქსიმუმ
+      100 მიღებული საათი ითვლება — ანუ 1 000₾.
     </p>
   </div>
 </section>
@@ -788,19 +784,13 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       <details class="ph-list">
         <summary><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> ნახე სრული ჩამონათვალი</summary>
         <div class="ph-list-body">
-          <div class="ph-row"><b>iPhone</b><span>11 და ზემოთ — ყველა ზომა (mini / Plus / Pro / Pro Max), 16e და 17e-ს გარდა. საჭიროა iOS 17.4 ან უფრო ახალი.</span></div>
-          <div class="ph-row"><b>Galaxy S</b><span>S20-დან S26-მდე — FE, Ultra, +, Edge, Slim და Active ვარიანტებიც.</span></div>
-          <div class="ph-row"><b>Galaxy A</b><span>A51, A52, A53, A54, A55, A56, A57 და A72.</span></div>
-          <div class="ph-row"><b>Galaxy Note</b><span>Note 20 (და Note 20 Ultra).</span></div>
-          <div class="ph-row"><b>Galaxy M</b><span>M31 და M31s.</span></div>
-          <div class="ph-row"><b>Galaxy Z</b><span>Flip3, Flip5, Flip6, Flip7 · Fold4, Fold5, Fold6, Fold7.</span></div>
-          <div class="ph-row"><b>Google Pixel</b><span>7a და 7 Pro · 8, 8a, 8 Pro · 9, 9a, 9 Pro, 9 Pro XL · 10 და 10 Pro.</span></div>
-          <div class="ph-row"><b>სხვა</b><span>Motorola Razr Ultra (2025) · OnePlus Open · Nothing Phone (2a) Plus · Infinix Hot 30i.</span></div>
-          <div class="ph-row"><b>დიასახლისი</b><span>სხვა სია მოქმედებს: iPhone 12–18 (16e/17e-ს გარდა) · Galaxy S21–S26 (FE-ს გარდა) · Pixel 6–10.</span></div>
+          <div class="ph-row"><b>iPhone</b><span>12-დან 18-მდე — ყველა ზომა (mini / Plus / Pro / Pro Max / Air), 16e და 17e-ს გარდა. საჭიროა iOS 17.4 ან უფრო ახალი.</span></div>
+          <div class="ph-row"><b>Galaxy S</b><span>S21-დან S26-მდე — +, Ultra და Edge ვარიანტებიც. FE არ გამოდგება.</span></div>
+          <div class="ph-row"><b>Google Pixel</b><span>6-დან 10-მდე — a, Pro და Pro XL ვარიანტებიც.</span></div>
           <div class="ph-no">
             <b style="color:var(--text-mid)">ამ ეტაპზე არ გამოდგება:</b>
-            iPhone 8, X, XR, XS, SE და უფრო ძველი · Galaxy A-სერიის დანარჩენი მოდელები ·
-            Xiaomi, Redmi, POCO · Honor · Huawei · realme · OPPO · vivo · Nokia · TECNO და სხვა ბრენდები.
+            iPhone 11 და უფრო ძველი, 16e, 17e · Galaxy S20 და უფრო ძველი, FE მოდელები · Galaxy A, M, Note, Z Flip / Fold ·
+            Pixel 5 და უფრო ძველი · Xiaomi, Redmi, POCO · Honor · Huawei · realme · OPPO · vivo · Nokia · TECNO და სხვა ბრენდები.
             ეს სია იცვლება — თუ ახლა ვერ ხვდები, დარეგისტრირდი და ტელეფონის შეცვლისას შეგახსენებთ.
           </div>
         </div>
@@ -1024,7 +1014,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       </details>
       <details>
         <summary>როდის მივიღებ ანაზღაურებას?</summary>
-        <div class="ans">ჩაწერილი საათები ჯერ ხარისხზე მოწმდება. მიღებული საათები ითვლება 25₾-მდე ტარიფით (დიასახლისის საქმე — 9₾-მდე) და თანხა შენს საბანკო ანგარიშზე ირიცხება. ზუსტ გრაფიკს ოპერატორი გეტყვის რეგისტრაციის შემდეგ.</div>
+        <div class="ans">ჩაწერილი საათები ჯერ ხარისხზე მოწმდება. მიღებული საათები ითვლება 10₾-მდე ტარიფით (დიასახლისის საქმე — 9₾-მდე) და თანხა შენს საბანკო ანგარიშზე ირიცხება. ზუსტ გრაფიკს ოპერატორი გეტყვის რეგისტრაციის შემდეგ.</div>
       </details>
       <details>
         <summary>სამსახური უნდა მივატოვო?</summary>
@@ -1040,7 +1030,7 @@ footer { border-top:1px solid var(--line-soft); padding:44px 0 56px; }
       </details>
       <details>
         <summary>კომპანია ვარ — თანამშრომლებს როგორ ჩავრთავ?</summary>
-        <div class="ans">შესაძლებელია, თუმცა ერთ ადგილზე თვეში მაქსიმუმ 100 მიღებული საათი ითვლება — ანუ 2 500₾, რამდენი ადამიანიც არ უნდა იწერდეს. დარეგისტრირდი, სტატუსად აირჩიე შპს ან ინდ. მეწარმე — ოპერატორი გეტყვის, რამდენი ადამიანის ჩართვა ღირს.</div>
+        <div class="ans">შესაძლებელია, თუმცა ერთ ადგილზე თვეში მაქსიმუმ 100 მიღებული საათი ითვლება — ანუ 1 000₾, რამდენი ადამიანიც არ უნდა იწერდეს. დარეგისტრირდი, სტატუსად აირჩიე შპს ან ინდ. მეწარმე — ოპერატორი გეტყვის, რამდენი ადამიანის ჩართვა ღირს.</div>
       </details>
     </div>
   </div>
@@ -1104,7 +1094,7 @@ const CITIES = ['თბილისი','ბათუმი','რუსთავ
   'სურამი','ადიგენი','ხულო','თიანეთი','ყაზბეგი','ჟინვალი','კაზრეთი','წეროვანი','მარტყოფი','რუისი',
   'საგურამო','ვაზიანი','ბაკურიანი','ახალგორი','სხვა'];
 
-const RATE = 25;   // ₾ მიღებულ საათზე
+const RATE = 10;   // ₾ მიღებულ საათზე
 
 // ── სიების აწყობა ────────────────────────────────
 function buildLists() {
@@ -1146,14 +1136,14 @@ document.addEventListener('click', e => {
 // ── კალკულატორი ─────────────────────────────────
 // კვირა → თვე: 52/12 ≈ 4.33, თორემ „4 კვირა" თვეში ორ დღეს კარგავს
 const WEEKS_PER_MONTH = 52 / 12;
-const MAX_HOURS_PER_PERSON = 100;   // თვეში, ერთ ადგილზე (ლოკაციაზე) — 100 × 25₾ = 2 500₾
+const MAX_HOURS_PER_PERSON = 100;   // თვეში, ერთ ადგილზე (ლოკაციაზე) — 100 × 10₾ = 1 000₾
 const fmt = n => Math.round(n).toLocaleString('ka-GE').replace(/,/g, ' ');
 function calcUpdate() {
   const h = +document.getElementById('calcH').value;
   const d = +document.getElementById('calcD').value;
   document.getElementById('calcHv').textContent = h;
   document.getElementById('calcDv').textContent = d;
-  // ერთ ადგილზე თვეში მაქსიმუმ 100 მიღებული საათი ითვლება — ანუ 2 500₾.
+  // ერთ ადგილზე თვეში მაქსიმუმ 100 მიღებული საათი ითვლება — ანუ 1 000₾.
   // ჭერის გარეშე სლაიდერი ისეთ თანხას აჩვენებდა, რასაც ვერ გავცემდით.
   const perPerson  = Math.min(h * d * WEEKS_PER_MONTH, MAX_HOURS_PER_PERSON);
   const hoursMonth = perPerson;
@@ -1174,7 +1164,7 @@ function phRun() {
   const raw = document.getElementById('phIn').value.trim();
   const box = document.getElementById('phRes');
   if (!raw) { box.classList.remove('show'); return; }
-  const k = phVerdict(window.phCheck(raw));
+  const k = phVerdict(window.phCheckOne(raw));
   const [icon, title, text] = PH_MSG[k];
   box.className = 'ph-result show ' + k;
   document.getElementById('phIcon').innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${icon}"/></svg>`;
@@ -1289,7 +1279,7 @@ function phoneVerdict() {
   const sph = [...document.querySelectorAll('.r-sph:checked')].map(c => c.value);
   const home = sph.includes('დიასახლისი'), only = home && sph.length === 1;
   const [, , sh, mi] = row;
-  const res = only ? mi : home ? (sh || mi ? true : (sh === null || mi === null ? null : false)) : sh;
+  const res = mi;   // 2026-12-19-დან ყველასთვის ერთი სია (ფასი 10₾-მდე)
   return { k: phVerdict(res), home: only };
 }
 function regModelHint() {
@@ -1298,9 +1288,7 @@ function regModelHint() {
   if (!k) { hint.textContent = ''; return; }
   hint.textContent =
       k === 'ok' ? '✓ ეს ტელეფონი გამოდგება'
-    : k === 'no' ? (home
-        ? '✗ ეს ტელეფონი დიასახლისისთვის არ გამოდგება. საჭიროა: iPhone 12–18 (e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.'
-        : '✗ ეს ტელეფონი ამ ეტაპზე არ გამოდგება. ვარგისი მოდელების სია — „ჩემი ტელეფონი გამოდგება?“ განყოფილებაში.')
+    : k === 'no' ? '✗ ეს ტელეფონი არ გამოდგება. საჭიროა: iPhone 12–18 (16e/17e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.'
     : 'ოპერატორი ზარისას დააზუსტებს, გამოდგება თუ არა';
   hint.style.color = k === 'ok' ? 'var(--money)' : k === 'no' ? 'var(--bad)' : 'var(--warn)';
 }
@@ -1500,9 +1488,7 @@ async function submitReg() {
   // ცნობილი შეუფერებელი ტელეფონი — არც ოფისში ვიზიტი, არც კურიერი: სამაგრს ტყუილად არ ვყიდით
   const pv = phoneVerdict();
   if (pv.k === 'no') {
-    setMsg(msg, pv.home
-      ? '✗ ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გთავაზობთ. საჭიროა: iPhone 12–18 (e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.'
-      : '✗ ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გთავაზობთ. ვარგისი მოდელების სია — „ჩემი ტელეფონი გამოდგება?“ განყოფილებაში.', false);
+    setMsg(msg, '✗ ამ ტელეფონით ჩაწერა ვერ მოხერხდება, ამიტომ სამაგრს არ გთავაზობთ. საჭიროა: iPhone 12–18 (16e/17e-ს გარდა), Galaxy S21–S26 (FE-ს გარდა) ან Pixel 6–10.', false);
     markBad(['r-model']); return;
   }
   const office  = isOffice();
