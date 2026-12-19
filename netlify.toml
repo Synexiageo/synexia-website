@@ -4,3 +4,18 @@
 # CRM-ის ეტაპები მეტას — 15 წუთში ერთხელ (იხ. netlify/functions/meta-crm-events.js)
 [functions."meta-crm-events"]
   schedule = "*/15 * * * *"
+
+# ⛔ 2026-12-19: Shift-ზე ჩაწერა გაუქმდა — ყველა minute-ზე გადადის.
+# მთავარი გვერდი (25₾, Shift-ის ტელეფონების სია) დროებით /minute-ზე გადადის.
+# 302 = დროებითი; დასაბრუნებლად ეს ორი ბლოკი წაშალე. query (utm, fbclid) გადაჰყვება.
+[[redirects]]
+  from = "/"
+  to = "/minute/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/minute/"
+  status = 302
+  force = true
